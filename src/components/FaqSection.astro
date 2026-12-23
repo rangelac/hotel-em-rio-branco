@@ -7,16 +7,17 @@ interface FaqItem {
 interface Props {
   items: FaqItem[];
   title?: string;
+  eyebrow?: string;
 }
 
-const { items, title = 'Perguntas Frequentes sobre Hotéis em Rio Branco' } = Astro.props;
+const { items, title = 'Perguntas Frequentes sobre Hotéis em Rio Branco', eyebrow = 'Tire Suas Dúvidas' } = Astro.props;
 ---
 
 <section id="faq" class="py-16 sm:py-20">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10">
       <span class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
-        Tire Suas Dúvidas
+        {eyebrow}
       </span>
       <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-forest mt-2">{title}</h2>
     </div>
