@@ -77,7 +77,7 @@ const simId = `sim-${Math.random().toString(36).slice(2, 8)}`;
         class="w-full rounded-xl bg-forest-deep border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
       >
         <option value="1">{isEs ? '1 adulto' : '1 adulto'}</option>
-        <option value="2" selected>{isEs ? '2 adultos (Casal)' : '2 adultos (Casal)'}</option>
+        <option value="2" selected>{isEs ? '2 adultos (Pareja)' : '2 adultos (Casal)'}</option>
         <option value="3">{isEs ? '3 personas (Triple)' : '3 pessoas (Triplo)'}</option>
         <option value="4">{isEs ? '4+ (Grupo / Empresa)' : '4+ (Grupo / Empresa)'}</option>
       </select>
@@ -125,7 +125,7 @@ const simId = `sim-${Math.random().toString(36).slice(2, 8)}`;
     </a>
   </div>
 
-  <p data-wa-preview class="mt-3 text-xs text-alabaster/65 font-mono truncate"></p>
+  <p data-wa-preview class="mt-3 text-xs text-alabaster/70 font-mono leading-relaxed"></p>
 </div>
 
 <script>
@@ -175,15 +175,15 @@ const simId = `sim-${Math.random().toString(36).slice(2, 8)}`;
 
     const profileLabelsPt: Record<string, string> = {
       trabalho: 'viagem a trabalho',
-      lazer: 'turismo/lazer',
-      pet: 'viagem com pet (Pet-Friendly)',
+      lazer: 'turismo e lazer',
+      pet: 'viagem com pet · Pet-Friendly',
       aeroporto: 'chegada pelo Aeroporto RBR',
     };
 
     const profileLabelsEs: Record<string, string> = {
       trabalho: 'viaje de negocios',
-      lazer: 'turismo/descanso',
-      pet: 'viaje con mascota (Pet-Friendly)',
+      lazer: 'turismo y descanso',
+      pet: 'viaje con mascota · Pet-Friendly',
       aeroporto: 'llegada desde el Aeropuerto RBR',
     };
 
@@ -223,7 +223,7 @@ const simId = `sim-${Math.random().toString(36).slice(2, 8)}`;
         omniLink.href = `https://book.omnibees.com/hotelresults?${q.toString()}`;
       }
       if (previewEl) {
-        previewEl.textContent = `Prévia: "${msg}"`;
+        previewEl.textContent = `${lang === 'es' ? 'Vista previa' : 'Prévia'}: "${msg}"`;
       }
     };
 
