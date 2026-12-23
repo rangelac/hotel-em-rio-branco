@@ -50,7 +50,7 @@ export const TOURIST_SPOTS: TouristSpot[] = [
     description:
       'Sede histórica do governo do Acre em estilo neoclássico, inaugurada em 1930. Abriga exposições permanentes sobre a Revolução Acreana, o ciclo da borracha e a formação do estado.',
     tip: 'Combine a visita com o Memorial dos Autonomistas e a Praça dos Povos da Floresta, que ficam ao lado.',
-    image: '/images/turismo/palacio-rio-branco.jpg',
+    image: '/images/turismo/palacio-rio-branco.jpg?v=2',
     imageAlt: 'Foto real ao entardecer do Palácio Rio Branco iluminado com fonte na praça no centro histórico do Acre',
     photoCredit: 'Foto real · Palácio Rio Branco, Acre',
   },

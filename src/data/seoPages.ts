@@ -117,7 +117,7 @@ export const SEO_CLUSTER_PAGES: SeoClusterPage[] = [
     eyebrow: 'Decisão Inteligente · Centro vs Zona Universitária',
     h1: 'Hotel no Centro de Rio Branco ou no Conjunto Universitário / Tucumã?',
     lead: 'Muitos viajantes pesquisam primeiro "hotel no centro de Rio Branco", mas descobrem que a região do Parque do Tucumã oferece hotéis mais novos, menos trânsito e metade do tempo até o aeroporto.',
-    heroImage: '/images/turismo/palacio-rio-branco.jpg',
+    heroImage: '/images/turismo/palacio-rio-branco.jpg?v=2',
     heroImageAlt: 'Foto real ao entardecer do Palácio Rio Branco no centro histórico do Acre',
     cuboAngleTitle: 'Quando o Conjunto Universitário (Cubo Hotel) supera o Centro',
     cuboAngleBullets: [
