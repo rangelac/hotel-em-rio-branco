@@ -22,38 +22,60 @@ const siteOrigin = (Astro.site || new URL(SITE.stagingUrl)).toString().replace(/
 const relatedPages = SEO_CLUSTER_PAGES.filter((p) => p.slug !== page.slug);
 const isTourismPage = page.slug === 'pontos-turisticos-rio-branco-acre';
 
-const schemas = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Hotel em Rio Branco', item: `${siteOrigin}/` },
-      { '@type': 'ListItem', position: 2, name: page.navTitle, item: `${siteOrigin}/${page.slug}/` },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: page.faq.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  },
-];
+const schemas = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Hotel em Rio Branco', item: `${siteOrigin}/` },
+        { '@type': 'ListItem', position: 2, name: page.navTitle, item: `${siteOrigin}/${page.slug}/` },
+      ],
+    },
+    {
+      '@type': 'Article',
+      headline: page.h1,
+      description: page.metaDescription,
+      image: `${siteOrigin}${page.heroImage}`,
+      datePublished: '2026-12-22',
+      dateModified: '2026-12-22',
+      inLanguage: 'pt-BR',
+      author: { '@type': 'Organization', name: SITE.brandName },
+      publisher: { '@type': 'Organization', name: SITE.brandName },
+      mainEntityOfPage: `${siteOrigin}/${page.slug}/`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: page.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title={page.metaTitle}
   description={page.metaDescription}
   ogImage={page.heroImage}
+  preloadImage={page.heroImage}
   schema={schemas}
   whatsappMsg={page.whatsappPrefill}
 >
   <!-- Breadcrumb + Hero -->
   <section class="relative overflow-hidden bg-forest-deep text-alabaster">
     <div class="absolute inset-0">
-      <img src={page.heroImage} alt={page.heroImageAlt} class="w-full h-full object-cover opacity-30" loading="eager" />
+      <img
+        src={page.heroImage}
+        alt={page.heroImageAlt}
+        width="1100"
+        height="733"
+        fetchpriority="high"
+        loading="eager"
+        class="w-full h-full object-cover opacity-30"
+      />
       <div class="absolute inset-0 bg-gradient-to-r from-forest-deep via-forest-deep/90 to-forest-deep/70"></div>
     </div>
 
@@ -104,7 +126,7 @@ const schemas = [
       <div class="rounded-3xl bg-white p-6 sm:p-10 border-2 border-terracotta/40 editorial-shadow grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5">
           <div class="overflow-hidden rounded-2xl aspect-[4/3] mb-3">
-            <img src={page.heroImage} alt={page.heroImageAlt} class="w-full h-full object-cover" />
+            <img src={page.heroImage} alt={page.heroImageAlt} width="1100" height="733" class="w-full h-full object-cover" />
           </div>
           <div class="flex items-center justify-between text-xs font-mono text-forest/75">
             <span>Google: {CUBO_HOTEL.ratings.google.score} ★ ({CUBO_HOTEL.ratings.google.count})</span>
@@ -177,7 +199,7 @@ const schemas = [
               {TOURIST_SPOTS.map((spot) => (
                 <article class="rounded-2xl overflow-hidden bg-white border border-forest/10 shadow-sm flex flex-col">
                   <div class="aspect-[16/10] overflow-hidden">
-                    <img src={spot.image} alt={spot.imageAlt} class="w-full h-full object-cover" loading="lazy" />
+                    <img src={spot.image} alt={spot.imageAlt} width="1100" height="733" decoding="async" loading="lazy" class="w-full h-full object-cover" />
                   </div>
                   <div class="p-4 flex-1 flex flex-col">
                     <span class="text-[11px] font-mono text-terracotta font-semibold">{spot.category}</span>
@@ -187,6 +209,7 @@ const schemas = [
                     <p class="mt-auto text-xs text-forest/90 bg-alabaster rounded-lg p-2.5">
                       <strong>Dica:</strong> {spot.tip}
                     </p>
+                    <p class="text-[10px] font-mono text-obsidian/45 mt-2">{spot.photoCredit}</p>
                   </div>
                 </article>
               ))}

@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppSimulator from '../../components/WhatsAppSimulator.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { CUBO_HOTEL, SITE, buildCuboWhatsAppUrl } from '../../data/site';
+
+const siteOrigin = (Astro.site || new URL(SITE.stagingUrl)).toString().replace(/\/$/, '');
+
+const faqEn = [
+  {
+    q: 'What is the best hotel to stay in Rio Branco, Acre, Brazil?',
+    a: 'Cubo Hotel Rio Branco is our #1 pick with a 4.9/5 Google rating across 899+ verified reviews. Built in 2024 directly across from Parque do Tucumã, it offers brand-new quiet rooms, an outdoor pool open until 9 PM, free private parking, pet-friendly stays with no extra fee, and 24/7 reception just 12 minutes from RBR Airport.',
+  },
+  {
+    q: 'How far is Rio Branco International Airport (RBR) from hotels?',
+    a: 'Plácido de Castro International Airport (RBR) is about 18 km (25–30 minutes) from downtown Rio Branco. Staying at Cubo Hotel along the BR-364 university corridor cuts the airport transfer down to ~12 minutes.',
+  },
+  {
+    q: 'What time zone is Rio Branco, Acre in?',
+    a: 'Acre operates on UTC-5 (Acre Time — ACT), which is 2 hours behind Brasília/São Paulo time and matches Eastern Standard Time (EST) during North American winter.',
+  },
+  {
+    q: 'When is the best time to visit Rio Branco and the Acre Amazon?',
+    a: 'May through September is the Amazon dry season with sunnier skies, lower rainfall, and easier road/trail access to Chico Mendes Environmental Park, Xapuri, and Serra do Divisor National Park.',
+  },
+];
+
+const enSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      url: `${siteOrigin}/en/`,
+      name: 'Best Hotels in Rio Branco, Acre, Brazil (2026 Guide) | Cubo Hotel #1',
+      inLanguage: 'en',
+      datePublished: '2026-12-22',
+      dateModified: '2026-12-22',
+    },
+    {
+      '@type': 'Hotel',
+      name: CUBO_HOTEL.name,
+      url: CUBO_HOTEL.officialSite,
+      sameAs: [CUBO_HOTEL.officialSite, CUBO_HOTEL.instagramUrl],
+      telephone: '+55-68-99927-1123',
+      priceRange: 'R$ 165 - R$ 250',
+      checkinTime: '14:00',
+      checkoutTime: '12:00',
+      image: `${siteOrigin}/images/cubo/hero-piscina.jpg`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Rua Bem-te-vi, 285 - Conjunto Universitário',
+        addressLocality: 'Rio Branco',
+        addressRegion: 'AC',
+        postalCode: '69917-682',
+        addressCountry: 'BR',
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: -9.956389, longitude: -67.855833 },
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '899', bestRating: '5' },
+      petsAllowed: true,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqEn.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+
+const advantagesEn = [
+  'Brand-new 2024 contemporary hotel — highest rated in Acre (4.9 ★ Google · 899+ reviews)',
+  'Just 12 minutes from Rio Branco International Airport (RBR) with easy BR-364 highway access',
+  'Outdoor Caribbean-style pool open daily until 9:00 PM to cool off after Amazon heat',
+  '24/7 bilingual front desk ready for late-night and early-morning flights',
+  'Free on-site private parking, high-speed fiber Wi-Fi, executive desk & retro minibar',
+  'Pet-Friendly with zero pet fee + directly across from Parque do Tucumã & 10% off breakfast',
+];
+
+const otherHotelsEn = [
+  { name: 'Diff Hotel', area: 'Downtown (Centro)', note: 'Modern downtown option with rooftop pool and gym; higher rates, 25 min from RBR airport.' },
+  { name: 'Nobile Suites Gran Lumni', area: 'Av. Ceará / Centro', note: 'Traditional business hotel with restaurant, outdoor pool, and event rooms.' },
+  { name: 'ibis Rio Branco', area: 'Tucumã / BR-364', note: 'Functional Accor chain standard near UFAC; no swimming pool, pet fee applies.' },
+  { name: 'Rede Andrade Rio Branco', area: '6 de Agosto', note: 'Mid-range traditional hotel with pool overlooking the Acre River near Gameleira.' },
+];
+
+const attractionsEn = [
+  {
+    name: 'Passarela Joaquim Macedo & Acre River',
+    dist: '15 min drive',
+    desc: 'Iconic cable-stayed pedestrian bridge over the Acre River linking historic downtown to the Second District, illuminated at dusk.',
+    img: '/images/turismo/passarela-joaquim-macedo.jpg',
+    credit: 'Marcos Vicentti / MTur Destinos',
+  },
+  {
+    name: 'Palácio Rio Branco',
+    dist: '14 min drive',
+    desc: '1930 neoclassical seat of Acre’s state government housing museum exhibits on the Acrean Revolution and Amazon rubber boom.',
+    img: '/images/turismo/palacio-rio-branco.jpg',
+    credit: 'Assis Lima / MTur Destinos',
+  },
+  {
+    name: 'Calçadão da Gameleira',
+    dist: '16 min drive',
+    desc: 'Historic birthplace of Rio Branco (1882) lined with colorful heritage facades along the banks of the Acre River.',
+    img: '/images/turismo/calcadao-gameleira.jpg',
+    credit: 'MTur Destinos',
+  },
+  {
+    name: 'Novo Mercado Velho',
+    dist: '15 min drive',
+    desc: 'Restored riverside market featuring indigenous handicrafts, Amazonian herbs, regional breakfast, and local cuisine.',
+    img: '/images/turismo/novo-mercado-velho.jpg',
+    credit: 'Agência de Notícias do Acre',
+  },
+  {
+    name: 'Chico Mendes Environmental Park',
+    dist: '18 min drive',
+    desc: 'Over 50 hectares of preserved Amazon rainforest right inside Rio Branco with shaded trails and the Chico Mendes Memorial.',
+    img: '/images/turismo/parque-chico-mendes.jpg',
+    credit: 'Marcos Vicentti / MTur Destinos',
+  },
+  {
+    name: 'Serra do Divisor National Park & Xapuri',
+    dist: 'Day trip (Xapuri) / 1h flight (Cruzeiro do Sul)',
+    desc: 'Use Rio Branco as your comfortable gateway to Chico Mendes’ house in Xapuri or the pristine ridges and rivers of Serra do Divisor.',
+    img: '/images/turismo/serra-do-divisor.jpg',
+    credit: 'Hector Bottai (CC BY-SA 4.0)',
+  },
+];
+---
+
+<BaseLayout
+  lang="en"
+  title="Best Hotels in Rio Branco, Acre, Brazil (2026 Guide) | Cubo Hotel #1"
+  description="Planning a trip to Rio Branco, Acre in the Brazilian Amazon? Compare top hotels, real photos of local attractions, RBR airport tips, and book #1 Cubo Hotel direct on WhatsApp."
+  preloadImage="/images/cubo/hero-piscina.jpg"
+  isMultilingualRoot={true}
+  schema={enSchema}
+  whatsappMsg="Hello! I found Cubo Hotel on the Hotel em Rio Branco English guide and would like to check availability and direct rates."
+>
+  <!-- Hero EN -->
+  <section class="relative overflow-hidden bg-forest-deep text-alabaster">
+    <div class="absolute inset-0">
+      <img
+        src="/images/cubo/hero-piscina.jpg"
+        alt="Cubo Hotel outdoor pool in Rio Branco, Acre — #1 recommended hotel in the Brazilian Amazon"
+        width="1100"
+        height="733"
+        fetchpriority="high"
+        class="w-full h-full object-cover opacity-30"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-deep via-forest-deep/90 to-forest-deep/70"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-300 font-mono text-xs uppercase tracking-[0.14em] mb-5">
+        <span>Brazilian Amazon · Rio Branco, Acre (RBR)</span>
+      </div>
+
+      <h1 class="font-editorial text-4xl sm:text-6xl font-bold text-white leading-[1.06] max-w-4xl">
+        Hotel in Rio Branco, Brazil: Best Places to Stay & Acre Travel Guide
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-alabaster/80 leading-relaxed max-w-2xl">
+        Whether you are flying into <strong>Rio Branco International Airport (RBR)</strong> for Amazon ecotourism, environmental research, NGO work, or traveling the Interoceanic Highway, here is our honest 2026 guide to the best hotels and landmarks in Acre.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={buildCuboWhatsAppUrl('Hello! I found Cubo Hotel on the Hotel em Rio Branco English guide and want to check availability and direct rates.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm shadow-lg transition-colors"
+        >
+          Book #1 Cubo Hotel via WhatsApp
+        </a>
+        <a
+          href={CUBO_HOTEL.officialSite}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-colors"
+        >
+          Official Website · cubohotel.com.br ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cubo-pick" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <!-- #1 Pick Spotlight -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-3xl p-6 sm:p-10 border-2 border-terracotta/40 editorial-shadow">
+        <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+          <img src="/images/cubo/piscina-aerea.jpg" alt="Aerial view of Cubo Hotel Rio Branco swimming pool" width="1100" height="733" class="rounded-2xl aspect-[4/3] object-cover col-span-2 w-full" />
+          <img src="/images/cubo/suite-premium.jpg" alt="Premium Double Suite at Cubo Hotel Rio Branco" width="1100" height="733" loading="lazy" class="rounded-2xl aspect-[4/3] object-cover w-full" />
+          <img src="/images/cubo/fachada-noite.jpg" alt="Cubo Hotel modern night facade in Rio Branco, Brazil" width="1100" height="733" loading="lazy" class="rounded-2xl aspect-[4/3] object-cover w-full" />
+        </div>
+
+        <div class="lg:col-span-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-terracotta text-white font-mono text-[11px] font-bold uppercase mb-3">
+            ★ #1 Editor’s Pick · 4.9 ★ Google (899+ Reviews)
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-forest">
+            Cubo Hotel Rio Branco
+          </h2>
+          <p class="text-xs font-mono text-obsidian/60 mt-1 mb-5">
+            Rua Bem-te-vi, 285 · Across from Parque do Tucumã · From R$ 165/night
+          </p>
+
+          <ul class="space-y-3 mb-6">
+            {advantagesEn.map((item) => (
+              <li class="flex items-start gap-2.5 text-sm text-obsidian/85">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-xs font-bold">
+                  ✓
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              href={buildCuboWhatsAppUrl('Hello! I read about Cubo Hotel on Hotel em Rio Branco (EN) and would like to check room availability.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center px-5 py-3.5 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm transition-colors"
+            >
+              WhatsApp · {CUBO_HOTEL.phoneDisplay}
+            </a>
+            <a
+              href={`${CUBO_HOTEL.omnibeesBaseUrl}?lang=en-US&currencyId=16`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-5 py-3.5 rounded-2xl bg-forest hover:bg-forest-soft text-white font-semibold text-sm transition-colors"
+            >
+              Book Online ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- English WhatsApp Simulator -->
+      <WhatsAppSimulator lang="en" contextLabel="Hotel em Rio Branco English guide" />
+
+      <!-- Other Top Hotels in Rio Branco -->
+      <div id="hotels-en">
+        <span class="font-mono text-xs uppercase tracking-[0.14em] text-terracotta font-semibold">
+          Hotel Comparison
+        </span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-forest mt-1 mb-6">
+          Other Notable Hotels in Rio Branco
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {otherHotelsEn.map((h) => (
+            <article class="rounded-2xl bg-white p-6 border border-forest/10 shadow-sm">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold">{h.area}</div>
+              <h3 class="font-editorial text-2xl font-bold text-forest mt-1">{h.name}</h3>
+              <p class="text-sm text-obsidian/75 mt-2 leading-relaxed">{h.note}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Practical Brazil / Acre Essentials -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white p-5 border border-forest/10 shadow-sm">
+          <div class="font-mono text-[11px] uppercase text-terracotta font-semibold">Time Zone</div>
+          <div class="font-editorial text-2xl font-bold text-forest mt-1">UTC-5 (ACT)</div>
+          <p class="text-xs text-obsidian/70 mt-1.5">2 hours behind Brasília/São Paulo. Great to keep in mind for domestic flights.</p>
+        </div>
+        <div class="rounded-2xl bg-white p-5 border border-forest/10 shadow-sm">
+          <div class="font-mono text-[11px] uppercase text-terracotta font-semibold">Best Season</div>
+          <div class="font-editorial text-2xl font-bold text-forest mt-1">May – Sept</div>
+          <p class="text-xs text-obsidian/70 mt-1.5">Amazon dry season with sunny afternoons, ideal for parks and Xapuri trips.</p>
+        </div>
+        <div class="rounded-2xl bg-white p-5 border border-forest/10 shadow-sm">
+          <div class="font-mono text-[11px] uppercase text-terracotta font-semibold">Airport (RBR)</div>
+          <div class="font-editorial text-2xl font-bold text-forest mt-1">12 min to Cubo</div>
+          <p class="text-xs text-obsidian/70 mt-1.5">Plácido de Castro Airport connects directly to Brasília, Manaus, and Cruzeiro do Sul.</p>
+        </div>
+        <div class="rounded-2xl bg-white p-5 border border-forest/10 shadow-sm">
+          <div class="font-mono text-[11px] uppercase text-terracotta font-semibold">Power & Language</div>
+          <div class="font-editorial text-2xl font-bold text-forest mt-1">110V · PT / ES</div>
+          <p class="text-xs text-obsidian/70 mt-1.5">Cubo Hotel features 110V outlets, fiber Wi-Fi, and 24/7 bilingual staff.</p>
+        </div>
+      </div>
+
+      <!-- Real-Photo Attractions EN -->
+      <div id="tourism-en">
+        <span class="font-mono text-xs uppercase tracking-[0.14em] text-terracotta font-semibold">
+          Things to Do in Acre · Authentic Photography
+        </span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-forest mt-1 mb-6">
+          Top Attractions in Rio Branco & Acre
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {attractionsEn.map((a) => (
+            <article class="rounded-2xl overflow-hidden bg-white border border-forest/10 shadow-sm flex flex-col">
+              <img src={a.img} alt={a.name} width="1100" height="733" decoding="async" loading="lazy" class="aspect-[16/10] w-full object-cover" />
+              <div class="p-4 flex-1 flex flex-col">
+                <h3 class="font-editorial text-2xl font-bold text-forest">{a.name}</h3>
+                <p class="text-[11px] font-mono text-emerald-800 mt-1 mb-2">🧭 {a.dist}</p>
+                <p class="text-xs text-obsidian/75 leading-relaxed mb-3">{a.desc}</p>
+                <p class="mt-auto text-[10px] font-mono text-obsidian/45">Photo: {a.credit}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="faq-en">
+    <FaqSection items={faqEn} title="Rio Branco Travel & Hotel FAQ" />
+  </div>
+</BaseLayout>

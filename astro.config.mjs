@@ -15,6 +15,7 @@ export default defineConfig({
         locales: {
           'pt-BR': 'pt-BR',
           es: 'es',
+          en: 'en',
         },
       },
     }),

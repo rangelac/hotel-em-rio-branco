@@ -5,13 +5,17 @@ import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { SITE } from '../data/site';
 
+export type SiteLang = 'pt-BR' | 'es' | 'en';
+
 interface Props {
   title: string;
   description: string;
-  lang?: 'pt-BR' | 'es';
+  lang?: SiteLang;
   ogImage?: string;
+  preloadImage?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
   whatsappMsg?: string;
+  isMultilingualRoot?: boolean;
 }
 
 const {
@@ -19,13 +23,18 @@ const {
   description,
   lang = 'pt-BR',
   ogImage = '/images/cubo/hero-piscina.jpg',
+  preloadImage,
   schema,
   whatsappMsg,
+  isMultilingualRoot = false,
 } = Astro.props;
 
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || SITE.stagingUrl).toString();
-const fullOgImage = new URL(ogImage, Astro.site || SITE.stagingUrl).toString();
+const origin = (Astro.site || new URL(SITE.stagingUrl)).toString().replace(/\/$/, '');
+const canonicalUrl = new URL(Astro.url.pathname, origin).toString();
+const fullOgImage = new URL(ogImage, origin).toString();
 const schemaArray = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const ogLocale = lang === 'es' ? 'es_ES' : lang === 'en' ? 'en_US' : 'pt_BR';
+const modifiedIso = '2026-12-22T21:00:00-05:00';
 ---
 
 <!doctype html>
@@ -35,20 +44,46 @@ const schemaArray = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0F382E" />
 
+    <!-- Local SEO Geo Signals (Rio Branco, Acre, Brazil) -->
+    <meta name="geo.region" content="BR-AC" />
+    <meta name="geo.placename" content="Rio Branco" />
+    <meta name="geo.position" content="-9.97499;-67.8243" />
+    <meta name="ICBM" content="-9.97499, -67.8243" />
+
+    <!-- International Hreflang Alternates -->
+    {isMultilingualRoot && (
+      <>
+        <link rel="alternate" hreflang="pt-BR" href={`${origin}/`} />
+        <link rel="alternate" hreflang="es" href={`${origin}/es/`} />
+        <link rel="alternate" hreflang="en" href={`${origin}/en/`} />
+        <link rel="alternate" hreflang="x-default" href={`${origin}/`} />
+      </>
+    )}
+
+    <!-- LCP Hero Preload -->
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'pt_BR'} />
+    <meta property="og:locale" content={ogLocale} />
+    {ogLocale !== 'pt_BR' && <meta property="og:locale:alternate" content="pt_BR" />}
+    {ogLocale !== 'es_ES' && <meta property="og:locale:alternate" content="es_ES" />}
+    {ogLocale !== 'en_US' && <meta property="og:locale:alternate" content="en_US" />}
     <meta property="og:site_name" content={SITE.brandName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={fullOgImage} />
+    <meta property="og:image:width" content="1100" />
+    <meta property="og:image:height" content="733" />
+    <meta property="article:modified_time" content={modifiedIso} />
 
-    <!-- Twitter -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -67,8 +102,14 @@ const schemaArray = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     ))}
   </head>
   <body class="bg-alabaster text-obsidian selection:bg-forest selection:text-alabaster">
+    <a
+      href="#conteudo-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-forest focus:text-white"
+    >
+      {lang === 'en' ? 'Skip to main content' : lang === 'es' ? 'Ir al contenido principal' : 'Ir para o conteúdo principal'}
+    </a>
     <Header lang={lang} />
-    <main>
+    <main id="conteudo-principal">
       <slot />
     </main>
     <Footer lang={lang} />

@@ -7,24 +7,33 @@ const siteOrigin = (Astro.site || new URL(SITE.stagingUrl)).toString().replace(/
 
 const esSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Hotel',
-  name: CUBO_HOTEL.name,
-  url: CUBO_HOTEL.officialSite,
-  telephone: '+55-68-99927-1123',
-  image: `${siteOrigin}/images/cubo/hero-piscina.jpg`,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Rua Bem-te-vi, 285 - Conjunto Universitário',
-    addressLocality: 'Rio Branco',
-    addressRegion: 'AC',
-    postalCode: '69917-682',
-    addressCountry: 'BR',
-  },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    reviewCount: '899',
-  },
+  '@graph': [
+    {
+      '@type': 'Hotel',
+      name: CUBO_HOTEL.name,
+      url: CUBO_HOTEL.officialSite,
+      telephone: '+55-68-99927-1123',
+      priceRange: 'R$ 165 - R$ 250',
+      image: `${siteOrigin}/images/cubo/hero-piscina.jpg`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Rua Bem-te-vi, 285 - Conjunto Universitário',
+        addressLocality: 'Rio Branco',
+        addressRegion: 'AC',
+        postalCode: '69917-682',
+        addressCountry: 'BR',
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: -9.956389, longitude: -67.855833 },
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '899', bestRating: '5' },
+      petsAllowed: true,
+      availableLanguage: ['Portuguese', 'Spanish'],
+    },
+    {
+      '@type': 'TouristDestination',
+      name: 'Rio Branco, Acre, Brasil',
+      description: 'Capital de Acre en la Amazonía brasileña, puerta de entrada desde Perú y Bolivia por la Carretera Interoceánica.',
+    },
+  ],
 };
 
 const advantagesEs = [
@@ -42,24 +51,42 @@ const spotsEs = [
     dist: 'Frente al Cubo Hotel (1 min a pie)',
     desc: 'Área verde con pista de caminatas y el Quiosque do Parque con 10% de descuento para huéspedes del Cubo.',
     img: '/images/cubo/quiosque-parque.jpg',
+    credit: 'Cubo Hotel / Parque do Tucumã',
   },
   {
     name: 'Pasarela Joaquim Macedo y Río Acre',
     dist: '15 min en auto',
     desc: 'Puente peatonal atirantado ideal para ver el atardecer sobre el Río Acre y cruzar hacia la Gameleira.',
-    img: '/images/turismo/rio-acre-passarela.jpg',
+    img: '/images/turismo/passarela-joaquim-macedo.jpg',
+    credit: 'Marcos Vicentti / MTur Destinos',
   },
   {
     name: 'Palacio Rio Branco',
     dist: '14 min en auto',
     desc: 'Edificio neoclásico histórico en el centro con exposiciones sobre la historia amazónica y la Revolución Acreana.',
     img: '/images/turismo/palacio-rio-branco.jpg',
+    credit: 'Assis Lima / MTur Destinos',
+  },
+  {
+    name: 'Calçadão da Gameleira',
+    dist: '16 min en auto',
+    desc: 'Casas históricas coloridas junto al Río Acre en el punto fundacional de la ciudad.',
+    img: '/images/turismo/calcadao-gameleira.jpg',
+    credit: 'MTur Destinos',
+  },
+  {
+    name: 'Novo Mercado Velho',
+    dist: '15 min en auto',
+    desc: 'Mercado histórico revitalizado con artesanía amazónica y gastronomía típica acreana.',
+    img: '/images/turismo/novo-mercado-velho.jpg',
+    credit: 'Agência de Notícias do Acre',
   },
   {
     name: 'Parque Ambiental Chico Mendes',
     dist: '18 min en auto',
     desc: 'Más de 50 hectáreas de selva amazónica preservada dentro de la ciudad con senderos ecológicos.',
-    img: '/images/turismo/parque-amazonia.jpg',
+    img: '/images/turismo/parque-chico-mendes.jpg',
+    credit: 'Marcos Vicentti / MTur Destinos',
   },
 ];
 ---
@@ -68,6 +95,8 @@ const spotsEs = [
   lang="es"
   title="Hotel en Rio Branco, Acre (Brasil) — Guía 2026 | Cubo Hotel #1"
   description="¿Viajas desde Perú o Bolivia hacia Rio Branco, Acre? Descubre el Cubo Hotel: recepción bilingüe 24h en español, piscina hasta 21h, parking gratis y reserva directa por WhatsApp."
+  preloadImage="/images/cubo/fachada-noite.jpg"
+  isMultilingualRoot={true}
   schema={esSchema}
   whatsappMsg="¡Hola! Encontré el Cubo Hotel en la guía Hotel em Rio Branco (ES) y quiero consultar disponibilidad y tarifa directa."
 >
@@ -77,6 +106,9 @@ const spotsEs = [
       <img
         src="/images/cubo/fachada-noite.jpg"
         alt="Cubo Hotel en Rio Branco, Acre — Recepción bilingüe 24h para viajeros de Perú y Bolivia"
+        width="1100"
+        height="733"
+        fetchpriority="high"
         class="w-full h-full object-cover opacity-30"
       />
       <div class="absolute inset-0 bg-gradient-to-r from-forest-deep via-forest-deep/90 to-forest-deep/70"></div>
@@ -121,9 +153,9 @@ const spotsEs = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
       <div id="ventajas" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-3xl p-6 sm:p-10 border border-forest/10 editorial-shadow">
         <div class="lg:col-span-6 grid grid-cols-2 gap-3">
-          <img src="/images/cubo/hero-piscina.jpg" alt="Piscina del Cubo Hotel en Rio Branco" class="rounded-2xl aspect-[4/3] object-cover col-span-2 w-full" />
-          <img src="/images/cubo/suite-premium.jpg" alt="Suite Premium en Cubo Hotel Rio Branco" class="rounded-2xl aspect-[4/3] object-cover w-full" />
-          <img src="/images/cubo/recepcao.jpg" alt="Recepción bilingüe 24 horas del Cubo Hotel" class="rounded-2xl aspect-[4/3] object-cover w-full" />
+          <img src="/images/cubo/hero-piscina.jpg" alt="Piscina del Cubo Hotel en Rio Branco" width="1100" height="733" class="rounded-2xl aspect-[4/3] object-cover col-span-2 w-full" />
+          <img src="/images/cubo/suite-premium.jpg" alt="Suite Premium en Cubo Hotel Rio Branco" width="1100" height="733" loading="lazy" class="rounded-2xl aspect-[4/3] object-cover w-full" />
+          <img src="/images/cubo/recepcao.jpg" alt="Recepción bilingüe 24 horas del Cubo Hotel" width="1100" height="733" loading="lazy" class="rounded-2xl aspect-[4/3] object-cover w-full" />
         </div>
 
         <div class="lg:col-span-6">
@@ -161,22 +193,23 @@ const spotsEs = [
 
       <WhatsAppSimulator lang="es" contextLabel="guía Hotel em Rio Branco (ES)" />
 
-      <!-- Tourism ES -->
+      <!-- Tourism ES (Real Photos) -->
       <div id="turismo">
         <span class="font-mono text-xs uppercase tracking-[0.14em] text-terracotta font-semibold">
-          Qué hacer en Rio Branco
+          Qué hacer en Rio Branco · Fotos Reales
         </span>
         <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-forest mt-1 mb-6">
           Lugares turísticos recomendados en Acre
         </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {spotsEs.map((s) => (
             <article class="rounded-2xl overflow-hidden bg-white border border-forest/10 shadow-sm flex flex-col">
-              <img src={s.img} alt={s.name} class="aspect-[16/10] w-full object-cover" loading="lazy" />
-              <div class="p-4 flex-1">
+              <img src={s.img} alt={s.name} width="1100" height="733" decoding="async" loading="lazy" class="aspect-[16/10] w-full object-cover" />
+              <div class="p-4 flex-1 flex flex-col">
                 <h3 class="font-editorial text-2xl font-bold text-forest">{s.name}</h3>
                 <p class="text-[11px] font-mono text-emerald-800 mt-1 mb-2">🧭 {s.dist}</p>
-                <p class="text-xs text-obsidian/75 leading-relaxed">{s.desc}</p>
+                <p class="text-xs text-obsidian/75 leading-relaxed mb-3">{s.desc}</p>
+                <p class="mt-auto text-[10px] font-mono text-obsidian/45">Foto: {s.credit}</p>
               </div>
             </article>
           ))}

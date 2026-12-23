@@ -9,6 +9,7 @@ export interface TouristSpot {
   tip: string;
   image: string;
   imageAlt: string;
+  photoCredit: string;
 }
 
 export const TOURIST_SPOTS: TouristSpot[] = [
@@ -23,7 +24,8 @@ export const TOURIST_SPOTS: TouristSpot[] = [
       'Um dos espaços verdes mais agradáveis da zona universitária de Rio Branco, com pista de caminhada sombreada, áreas de convivência e o tradicional Quiosque do Parque.',
     tip: 'Hóspedes do Cubo Hotel atravessam a rua para caminhar pela manhã e têm 10% de desconto no café da manhã regional do Quiosque do Parque.',
     image: '/images/cubo/quiosque-parque.jpg',
-    imageAlt: 'Área verde e Quiosque do Parque no Parque do Tucumã em Rio Branco',
+    imageAlt: 'Área verde e Quiosque do Parque no Parque do Tucumã em Rio Branco, em frente ao Cubo Hotel',
+    photoCredit: 'Foto real · Cubo Hotel / Parque do Tucumã',
   },
   {
     id: 'passarela-joaquim-macedo',
@@ -35,8 +37,9 @@ export const TOURIST_SPOTS: TouristSpot[] = [
     description:
       'Ponte estaiada exclusiva para pedestres e ciclistas que cruza o Rio Acre ligando o Centro histórico ao Segundo Distrito. À noite ganha iluminação especial e rende as melhores fotos da cidade.',
     tip: 'Vá por volta das 17h (horário local) para ver o pôr do sol sobre o Rio Acre e emendar com um jantar no Novo Mercado Velho.',
-    image: '/images/turismo/rio-acre-passarela.jpg',
-    imageAlt: 'Passarela Joaquim Macedo sobre o Rio Acre ao pôr do sol em Rio Branco',
+    image: '/images/turismo/passarela-joaquim-macedo.jpg',
+    imageAlt: 'Foto real da Passarela Joaquim Macedo iluminada ao entardecer sobre o Rio Acre em Rio Branco',
+    photoCredit: 'Foto: Marcos Vicentti / MTur Destinos',
   },
   {
     id: 'palacio-rio-branco',
@@ -48,20 +51,22 @@ export const TOURIST_SPOTS: TouristSpot[] = [
       'Sede histórica do governo do Acre em estilo neoclássico, inaugurada em 1930. Abriga exposições permanentes sobre a Revolução Acreana, o ciclo da borracha e a formação do estado.',
     tip: 'Combine a visita com o Memorial dos Autonomistas e a Praça dos Povos da Floresta, que ficam ao lado.',
     image: '/images/turismo/palacio-rio-branco.jpg',
-    imageAlt: 'Fachada neoclássica do Palácio Rio Branco no centro histórico do Acre',
+    imageAlt: 'Foto real da fachada neoclássica do Palácio Rio Branco no centro histórico do Acre',
+    photoCredit: 'Foto: Assis Lima / MTur Destinos',
   },
   {
-    id: 'parque-chico-mendes',
-    name: 'Parque Ambiental Chico Mendes',
+    id: 'calcadao-gameleira',
+    name: 'Calçadão da Gameleira',
     city: 'Rio Branco',
-    category: 'Natureza & Parques',
-    distanceFromCubo: '18 min de carro',
-    highlight: 'Floresta Amazônica urbana',
+    category: 'História & Cultura',
+    distanceFromCubo: '16 min de carro',
+    highlight: 'Marco Zero de Rio Branco',
     description:
-      'Mais de 50 hectares de floresta amazônica preservada dentro da capital, com trilhas ecológicas sombreadas, memorial dedicado a Chico Mendes e fauna regional.',
-    tip: 'Visite pela manhã (antes das 10h) com roupas leves e protetor solar para aproveitar o clima mais ameno nas trilhas.',
-    image: '/images/turismo/parque-amazonia.jpg',
-    imageAlt: 'Trilha ecológica em meio à floresta amazônica no Parque Ambiental Chico Mendes',
+      'Marco zero de Rio Branco, onde o seringal Volta da Empreza nasceu em 1882 sob a famosa árvore gameleira centenária. Reúne casarões históricos coloridos, bares e vista do Rio Acre.',
+    tip: 'Atravesse a Passarela Joaquim Macedo a pé saindo do Centro para chegar direto à Gameleira no final da tarde.',
+    image: '/images/turismo/calcadao-gameleira.jpg',
+    imageAlt: 'Foto real dos casarões históricos coloridos no Calçadão da Gameleira em Rio Branco, Acre',
+    photoCredit: 'Foto: MTur Destinos',
   },
   {
     id: 'novo-mercado-velho',
@@ -72,20 +77,23 @@ export const TOURIST_SPOTS: TouristSpot[] = [
     description:
       'Mercado histórico revitalizado às margens do Rio Acre. Reúne artesanato indígena e regional, ervas amazônicas, produtos da floresta e boxes de gastronomia típica.',
     tip: 'Experimente a baixaria acreana, o tacacá de fim de tarde e um suco natural de cupuaçu ou buriti.',
-    image: '/images/turismo/gastronomia-acre.jpg',
-    imageAlt: 'Gastronomia típica do Acre com tambaqui assado e sabores regionais amazônicos',
+    image: '/images/turismo/novo-mercado-velho.jpg',
+    imageAlt: 'Foto real da fachada iluminada do Novo Mercado Velho em Rio Branco, Acre',
+    photoCredit: 'Foto: Agência de Notícias do Acre (CC BY 2.0)',
   },
   {
-    id: 'calcadao-gameleira',
-    name: 'Calçadão da Gameleira',
+    id: 'parque-chico-mendes',
+    name: 'Parque Ambiental Chico Mendes',
     city: 'Rio Branco',
-    category: 'História & Cultura',
-    distanceFromCubo: '16 min de carro',
+    category: 'Natureza & Parques',
+    distanceFromCubo: '18 min de carro',
+    highlight: 'Floresta Amazônica urbana',
     description:
-      'Marco zero de Rio Branco, onde o seringal Volta da Empreza nasceu em 1882 sob a famosa árvore gameleira centenária. Hoje tem casarões históricos, bares e vista privilegiada do rio.',
-    tip: 'Atravesse a Passarela Joaquim Macedo a pé saindo do Centro para chegar direto à Gameleira.',
-    image: '/images/turismo/rio-acre-passarela.jpg',
-    imageAlt: 'Margem do Rio Acre próxima ao Calçadão da Gameleira em Rio Branco',
+      'Mais de 50 hectares de floresta amazônica preservada dentro da capital, com trilhas ecológicas sombreadas, Casa do Seringueiro, memorial dedicado a Chico Mendes e fauna regional.',
+    tip: 'Visite pela manhã (antes das 10h) com roupas leves e protetor solar para aproveitar o clima mais ameno nas trilhas.',
+    image: '/images/turismo/parque-chico-mendes.jpg',
+    imageAlt: 'Foto real da trilha ecológica e placa do Parque Ambiental Chico Mendes em Rio Branco, Acre',
+    photoCredit: 'Foto: Marcos Vicentti / MTur Destinos',
   },
   {
     id: 'parque-da-maternidade',
@@ -94,23 +102,25 @@ export const TOURIST_SPOTS: TouristSpot[] = [
     category: 'Natureza & Parques',
     distanceFromCubo: '10 min de carro',
     description:
-      'Extenso parque linear de cerca de 6 km que corta a cidade com ciclovias, quadras esportivas, quiosques e áreas arborizadas muito frequentadas no fim de tarde.',
+      'Extenso parque linear de cerca de 6 km que corta a cidade com ciclovias, quadras esportivas, quiosques, pórticos em arco e áreas arborizadas muito frequentadas no fim de tarde.',
     tip: 'Excelente opção para corrida leve no final do dia e para conhecer a Casa dos Povos da Floresta.',
-    image: '/images/turismo/parque-amazonia.jpg',
-    imageAlt: 'Área arborizada e pistas de caminhada nos parques urbanos de Rio Branco',
+    image: '/images/turismo/parque-maternidade.jpg',
+    imageAlt: 'Foto real dos arcos e jardins floridos do Parque da Maternidade em Rio Branco, Acre',
+    photoCredit: 'Foto: Assis Lima / MTur Destinos',
   },
   {
     id: 'lago-do-amor-ufac',
-    name: 'Lago do Amor & Campus UFAC',
+    name: 'Campus UFAC & Lago do Amor',
     city: 'Rio Branco',
     category: 'Natureza & Parques',
     distanceFromCubo: '4 min de carro',
     highlight: 'Ao lado do Cubo Hotel',
     description:
-      'Cartão-postal da Universidade Federal do Acre (UFAC) e da zona universitária, muito procurado por estudantes, participantes de congressos e moradores para passeios ao ar livre.',
+      'Sede da Universidade Federal do Acre (UFAC) e seu famoso Lago do Amor, muito procurados por estudantes, participantes de congressos, concursos públicos e moradores para passeios.',
     tip: 'Se você vem para congresso, concurso ou visita à UFAC, ficar no Cubo Hotel economiza trânsito diário.',
-    image: '/images/cubo/hero-piscina.jpg',
-    imageAlt: 'Região universitária arborizada próxima à UFAC e ao Cubo Hotel em Rio Branco',
+    image: '/images/turismo/ufac-rio-branco.jpg',
+    imageAlt: 'Foto real do pórtico de entrada da Universidade Federal do Acre (UFAC) em Rio Branco',
+    photoCredit: 'Foto: Filipe Mesquita de Oliveira (CC BY 2.5)',
   },
   {
     id: 'xapuri-chico-mendes',
@@ -121,8 +131,9 @@ export const TOURIST_SPOTS: TouristSpot[] = [
     description:
       'Cidade histórica a 188 km de Rio Branco que preserva a casa onde viveu o líder ambientalista Chico Mendes, além de casarões do ciclo da borracha e o Seringal Cachoeira.',
     tip: 'Saindo do Cubo Hotel pela manhã, você já está próximo à saída da BR-364/BR-317 sem precisar cruzar o trânsito do Centro.',
-    image: '/images/turismo/palacio-rio-branco.jpg',
-    imageAlt: 'Arquitetura histórica do Acre e roteiro cultural para Xapuri',
+    image: '/images/turismo/xapuri-chico-mendes.jpg',
+    imageAlt: 'Foto real da Casa-Museu de Chico Mendes em Xapuri, Acre',
+    photoCredit: 'Foto: Agência de Notícias do Acre (CC BY 2.5)',
   },
   {
     id: 'serra-do-divisor',
@@ -131,10 +142,11 @@ export const TOURIST_SPOTS: TouristSpot[] = [
     category: 'Bate-Volta no Acre',
     distanceFromCubo: '1h de voo saindo do Aeroporto RBR',
     description:
-      'Uma das áreas de maior biodiversidade da Amazônia, famosa pelas serras, cachoeiras cristalinas, rios encachoeirados e comunidades ribeirinhas no extremo oeste do Brasil.',
+      'Uma das áreas de maior biodiversidade da Amazônia, famosa pelas serras, Rio Moa, cachoeiras cristalinas e comunidades ribeirinhas no extremo oeste do Brasil.',
     tip: 'Use Rio Branco (e o Cubo Hotel, a 12 min do aeroporto) como base antes e depois do voo regional para Cruzeiro do Sul.',
-    image: '/images/turismo/parque-amazonia.jpg',
-    imageAlt: 'Floresta amazônica preservada representando o ecoturismo na Serra do Divisor no Acre',
+    image: '/images/turismo/serra-do-divisor.jpg',
+    imageAlt: 'Foto real do Rio Moa e montanhas amazônicas no Parque Nacional da Serra do Divisor no Acre',
+    photoCredit: 'Foto: Hector Bottai (CC BY-SA 4.0)',
   },
 ];
 

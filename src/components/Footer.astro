@@ -3,11 +3,12 @@ import { AGENCY_ZEROUM, CUBO_HOTEL, SITE, buildCuboWhatsAppUrl, buildSponsorWhat
 import { SEO_CLUSTER_PAGES } from '../data/seoPages';
 
 interface Props {
-  lang?: 'pt-BR' | 'es';
+  lang?: 'pt-BR' | 'es' | 'en';
 }
 
 const { lang = 'pt-BR' } = Astro.props;
 const isEs = lang === 'es';
+const isEn = lang === 'en';
 ---
 
 <footer class="bg-forest-deep text-alabaster/85 border-t border-white/10 mt-20">
@@ -16,23 +17,24 @@ const isEs = lang === 'es';
       <div>
         <div class="font-editorial text-2xl font-bold text-alabaster mb-2">{SITE.brandName}</div>
         <p class="text-sm text-alabaster/70 leading-relaxed mb-4">
-          {isEs
-            ? 'Guía editorial de alojamiento, turismo y servicios para quienes visitan Rio Branco y el estado de Acre, Brasil.'
-            : 'Portal independente de hospedagem, pontos turísticos e serviços essenciais para quem viaja a negócios ou lazer em Rio Branco e no Acre.'}
+          {isEn
+            ? 'Independent hospitality, travel, and local guide for visitors traveling to Rio Branco and Acre, Brazilian Amazon.'
+            : isEs
+              ? 'Guía editorial de alojamiento, turismo y servicios para quienes visitan Rio Branco y el estado de Acre, Brasil.'
+              : 'Portal independente de hospedagem, pontos turísticos e serviços essenciais para quem viaja a negócios ou lazer em Rio Branco e no Acre.'}
         </p>
-        <a
-          href={isEs ? '/' : '/es/'}
-          class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/10 transition-colors"
-        >
-          {isEs ? '🇧🇷 Versão em Português' : '🇪🇸 Versión en Español'}
-        </a>
+        <div class="flex flex-wrap gap-2 text-xs font-mono">
+          <a href="/" class="px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/10 transition-colors">🇧🇷 PT</a>
+          <a href="/es/" class="px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/10 transition-colors">🇪🇸 ES</a>
+          <a href="/en/" class="px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/10 transition-colors">🇺🇸 EN</a>
+        </div>
       </div>
 
       <div>
         <h3 class="font-sans text-xs font-mono uppercase tracking-[0.16em] text-terracotta mb-4">
-          {isEs ? 'Guías de Rio Branco' : 'Guias Especializados'}
+          {isEn ? 'Rio Branco Guides' : isEs ? 'Guías de Rio Branco' : 'Guias Especializados'}
         </h3>
-        <ul class="space-y-2.5 text-sm">
+        <ul class="space-y-2 text-sm">
           {SEO_CLUSTER_PAGES.map((page) => (
             <li>
               <a href={`/${page.slug}/`} class="text-alabaster/75 hover:text-white transition-colors">
@@ -45,7 +47,7 @@ const isEs = lang === 'es';
 
       <div>
         <h3 class="font-sans text-xs font-mono uppercase tracking-[0.16em] text-terracotta mb-4">
-          {isEs ? 'Hotel Destacado #1' : 'Hospedagem Destaque #1'}
+          {isEn ? '#1 Recommended Hotel' : isEs ? 'Hotel Destacado #1' : 'Hospedagem Destaque #1'}
         </h3>
         <p class="text-sm font-semibold text-white mb-1">{CUBO_HOTEL.name}</p>
         <p class="text-xs text-alabaster/70 leading-relaxed mb-3">{CUBO_HOTEL.address}</p>
@@ -71,12 +73,14 @@ const isEs = lang === 'es';
 
       <div>
         <h3 class="font-sans text-xs font-mono uppercase tracking-[0.16em] text-terracotta mb-4">
-          {isEs ? 'Patrocinadores y Comercial' : 'Anuncie neste Portal'}
+          {isEn ? 'Sponsors & Partnerships' : isEs ? 'Patrocinadores y Comercial' : 'Anuncie neste Portal'}
         </h3>
         <p class="text-sm text-alabaster/70 leading-relaxed mb-4">
-          {isEs
-            ? '¿Tienes restaurante, rentadora o agencia en Acre? Destaca tu marca para viajeros que llegan a Rio Branco.'
-            : 'Tem restaurante, locadora, transfer ou agência no Acre? Garanta sua cota exclusiva de patrocinador.'}
+          {isEn
+            ? 'Run a restaurant, car rental, airport transfer, or tour agency in Acre? Feature your business on this guide.'
+            : isEs
+              ? '¿Tienes restaurante, rentadora o agencia en Acre? Destaca tu marca para viajeros que llegan a Rio Branco.'
+              : 'Tem restaurante, locadora, transfer ou agência no Acre? Garanta sua cota exclusiva de patrocinador.'}
         </p>
         <a
           href={buildSponsorWhatsAppUrl()}
@@ -84,15 +88,23 @@ const isEs = lang === 'es';
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs font-semibold transition-colors"
         >
-          {isEs ? `Hablar con ${AGENCY_ZEROUM.name}` : `Falar com ${AGENCY_ZEROUM.name}`}
+          {isEn ? `Contact ${AGENCY_ZEROUM.name}` : isEs ? `Hablar con ${AGENCY_ZEROUM.name}` : `Falar com ${AGENCY_ZEROUM.name}`}
         </a>
       </div>
     </div>
 
-    <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/55">
-      <div>© {SITE.year} {SITE.brandName} · Guia Editorial de Rio Branco, Acre.</div>
+    <div class="mt-10 pt-5 border-t border-white/10 text-[11px] text-alabaster/50 leading-relaxed">
+      {isEn
+        ? 'Tourism photography credits: MTur Destinos (Marcos Vicentti, Assis Lima — Public Domain), Agência de Notícias do Acre (CC BY), Filipe Mesquita de Oliveira (CC BY 2.5), Hector Bottai (CC BY-SA 4.0) via Wikimedia Commons; Cubo Hotel official archive.'
+        : isEs
+          ? 'Créditos fotográficos de turismo: MTur Destinos (Marcos Vicentti, Assis Lima — Dominio Público), Agência de Notícias do Acre (CC BY), Filipe Mesquita de Oliveira (CC BY 2.5), Hector Bottai (CC BY-SA 4.0) vía Wikimedia Commons; archivo oficial Cubo Hotel.'
+          : 'Créditos fotográficos de turismo: MTur Destinos (Marcos Vicentti, Assis Lima — Domínio Público), Agência de Notícias do Acre (CC BY), Filipe Mesquita de Oliveira (CC BY 2.5), Hector Bottai (CC BY-SA 4.0) via Wikimedia Commons; acervo oficial Cubo Hotel.'}
+    </div>
+
+    <div class="mt-4 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/55">
+      <div>© {SITE.year} {SITE.brandName} · Rio Branco, Acre, Brasil.</div>
       <div>
-        Gestão Digital & Comercial:{' '}
+        {isEn ? 'Digital & Commercial Management:' : isEs ? 'Gestión Digital y Comercial:' : 'Gestão Digital & Comercial:'}{' '}
         <a href={AGENCY_ZEROUM.website} target="_blank" rel="noopener noreferrer" class="text-alabaster/80 hover:text-white underline underline-offset-2">
           {AGENCY_ZEROUM.name}
         </a>

@@ -167,8 +167,8 @@ export const SEO_CLUSTER_PAGES: SeoClusterPage[] = [
     eyebrow: 'UFAC · Conjunto Universitário · Lago do Amor',
     h1: 'Hotel Perto da UFAC em Rio Branco (AC)',
     lead: 'Para quem vem a Rio Branco participar de concursos públicos, bancas, simpósios acadêmicos ou visitar a Universidade Federal do Acre, ficar no Conjunto Universitário economiza tempo e deslocamento.',
-    heroImage: '/images/cubo/suite-workspace.jpg',
-    heroImageAlt: 'Suíte com mesa de trabalho e Wi-Fi fibra no Cubo Hotel próximo à UFAC em Rio Branco',
+    heroImage: '/images/turismo/ufac-rio-branco.jpg',
+    heroImageAlt: 'Foto real do pórtico de entrada da Universidade Federal do Acre (UFAC) em Rio Branco',
     cuboAngleTitle: 'Cubo Hotel: a 4 minutos da UFAC e com bancada executiva no quarto',
     cuboAngleBullets: [
       'A apenas 4 minutos de carro do campus da UFAC e do Lago do Amor',
@@ -232,16 +232,93 @@ export const SEO_CLUSTER_PAGES: SeoClusterPage[] = [
     ],
   },
   {
+    slug: 'onde-ficar-em-rio-branco-bairros',
+    navTitle: 'Melhores Bairros',
+    metaTitle: 'Onde Ficar em Rio Branco (AC): Melhores Bairros para se Hospedar 2026',
+    metaDescription:
+      'Guia sincero dos melhores bairros para se hospedar em Rio Branco: Conjunto Universitário/Tucumã vs Centro vs Bosque vs 6 de Agosto. Veja vantagens de cada região.',
+    eyebrow: 'Guia de Bairros · Onde Ficar em Rio Branco',
+    h1: 'Onde Ficar em Rio Branco: Melhores Bairros para Negócios e Turismo',
+    lead: 'Escolher o bairro certo em Rio Branco evita trânsito desnecessário e garante noites tranquilas. Comparamos as 4 principais regiões hoteleiras da capital acreana.',
+    heroImage: '/images/turismo/rio-acre.jpg',
+    heroImageAlt: 'Foto real do Rio Acre e vista panorâmica de Rio Branco emoldurada pela vegetação amazônica',
+    cuboAngleTitle: 'Conjunto Universitário / Parque do Tucumã: o eixo mais moderno e prático',
+    cuboAngleBullets: [
+      'A apenas 12 min do Aeroporto (RBR), 4 min da UFAC e poucos minutos do Via Verde Shopping',
+      'Bairro tranquilo, arborizado e seguro para caminhar no Parque do Tucumã',
+      'Abriga o Cubo Hotel (construído em 2024, nota 4,9 no Google) com estacionamento grátis e piscina até 21h',
+      'Saída rápida para a BR-364/BR-317 sem enfrentar o tráfego lento do Centro',
+    ],
+    whatsappPrefill:
+      'Olá! Li o guia de melhores bairros em Rio Branco e quero consultar disponibilidade no Cubo Hotel no Conjunto Universitário.',
+    sections: [
+      {
+        heading: 'Comparativo dos 4 principais bairros de Rio Branco',
+        paragraphs: [
+          'Cada região de Rio Branco atende melhor a um tipo de viajante. Conhecer as diferenças antes de reservar economiza tempo e dinheiro em corridas de aplicativo ou estacionamento.',
+        ],
+        bullets: [
+          'Conjunto Universitário / Tucumã (Melhor equilíbrio geral): região mais moderna, arborizada, colada na UFAC, Parque do Tucumã e rota do aeroporto. Onde fica o Cubo Hotel (#1 do guia).',
+          'Centro Histórico: ideal apenas se todos os seus compromissos forem a pé em bancos ou repartições públicas; ruas mais movimentadas durante o dia e menos tranquilas à noite.',
+          'Bosque / Av. Ceará: região intermediária com restaurantes e clínicas, boa para compromissos institucionais, mas mais distante do aeroporto.',
+          '6 de Agosto (Segundo Distrito): fica do outro lado do Rio Acre, próximo à Gameleira e à travessia da Passarela Joaquim Macedo.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Qual o melhor bairro para ficar em Rio Branco com segurança e conforto?',
+        a: 'A região do Conjunto Universitário / Parque do Tucumã é hoje a mais elogiada por unir tranquilidade, área verde, hotéis novos como o Cubo Hotel e acesso rápido ao aeroporto e ao Via Verde Shopping.',
+      },
+    ],
+  },
+  {
+    slug: 'hotel-barato-custo-beneficio-rio-branco',
+    navTitle: 'Custo-Benefício',
+    metaTitle: 'Hotel Bom e Barato em Rio Branco (AC): Melhor Custo-Benefício 2026',
+    metaDescription:
+      'Buscando hotel bom e barato em Rio Branco sem abrir mão de limpeza, ar-condicionado novo e piscina? Veja como conseguir tarifa direta a partir de R$ 165.',
+    eyebrow: 'Tarifa Direta · Melhor Custo-Benefício',
+    h1: 'Hotel Bom e Barato em Rio Branco: Como Pagar Menos em Estrutura Nova',
+    lead: 'Em Rio Branco, muitos hotéis econômicos têm estrutura antiga e não oferecem estacionamento nem piscina. Veja por que reservar direto no WhatsApp entrega muito mais conforto pagando praticamente o mesmo valor.',
+    heroImage: '/images/cubo/suite-casal-2.jpg',
+    heroImageAlt: 'Suíte Standard Casal moderna e acessível a partir de R$ 165 no Cubo Hotel Rio Branco',
+    cuboAngleTitle: 'Cubo Hotel a partir de R$ 165: padrão boutique com preço inteligente',
+    cuboAngleBullets: [
+      'Diárias diretas a partir de R$ 165 (Casal), R$ 175 (Premium) e R$ 185 (Triplo — menos de R$ 62 por pessoa!)',
+      'Economia oculta: estacionamento gratuito + Pet-Friendly sem taxa + piscina inclusa',
+      'Sem taxas de Booking/intermediários ao consultar diretamente pelo WhatsApp',
+      'Construção de 2024: ar-condicionado novo, colchões novos, chuveiro quente e Wi-Fi fibra',
+    ],
+    whatsappPrefill:
+      'Olá! Vim pelo guia de Melhor Custo-Benefício em Rio Branco e gostaria de consultar a menor tarifa direta disponível no Cubo Hotel.',
+    sections: [
+      {
+        heading: 'A conta que faz a diferença no seu bolso',
+        paragraphs: [
+          'Ao comparar um hotel econômico tradicional de R$ 140–160 com o Cubo Hotel (a partir de R$ 165), considere o que já está incluso sem custo extra: estacionamento privativo, acesso à piscina até 21h, aceitação de pets sem taxa e 10% de desconto no café regional em frente.',
+          'Para quem viaja em dupla ou trio (família ou equipe de trabalho), a suíte Standard Triplo sai a partir de R$ 185 no total — entregando nota 4,9 no Google com excelente economia por hóspede.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Qual o valor médio da diária de um bom hotel em Rio Branco?',
+        a: 'Hotéis bem avaliados em Rio Branco variam geralmente entre R$ 165 e R$ 350. O Cubo Hotel oferece o melhor custo-benefício da categoria, com suítes novas (2024) a partir de R$ 165 na tarifa direta.',
+      },
+    ],
+  },
+  {
     slug: 'pontos-turisticos-rio-branco-acre',
     navTitle: 'Pontos Turísticos',
-    metaTitle: 'Pontos Turísticos de Rio Branco e do Acre: Guia Completo + Roteiros',
+    metaTitle: 'Pontos Turísticos de Rio Branco e do Acre: Guia com Fotos Reais + Roteiros',
     metaDescription:
-      'Descubra o que fazer em Rio Branco e no Acre: Palácio Rio Branco, Passarela Joaquim Macedo, Gameleira, Parque Chico Mendes, Parque do Tucumã, Xapuri e Serra do Divisor.',
-    eyebrow: 'Turismo no Acre · Guia Completo',
+      'Descubra o que fazer em Rio Branco e no Acre com fotos reais: Palácio Rio Branco, Passarela Joaquim Macedo, Gameleira, Novo Mercado Velho, Parque Chico Mendes, Xapuri e Serra do Divisor.',
+    eyebrow: 'Turismo no Acre · Fotos Reais & Roteiros',
     h1: 'O Que Fazer em Rio Branco e no Acre: 10 Pontos Turísticos Imperdíveis',
-    lead: 'História da Revolução Acreana, trilhas na floresta amazônica dentro da cidade, pores do sol no Rio Acre e uma gastronomia única no Brasil. Confira o roteiro completo.',
-    heroImage: '/images/turismo/rio-acre-passarela.jpg',
-    heroImageAlt: 'Passarela Joaquim Macedo sobre o Rio Acre ao pôr do sol em Rio Branco',
+    lead: 'História da Revolução Acreana, trilhas na floresta amazônica dentro da cidade, pores do sol no Rio Acre e uma gastronomia única no Brasil. Confira o guia com fotos reais.',
+    heroImage: '/images/turismo/passarela-joaquim-macedo.jpg',
+    heroImageAlt: 'Foto real da Passarela Joaquim Macedo iluminada ao entardecer sobre o Rio Acre em Rio Branco',
     cuboAngleTitle: 'Onde se hospedar para explorar Rio Branco e o interior do Acre',
     cuboAngleBullets: [
       'Em frente ao Parque do Tucumã (ponto de caminhada e café regional logo ao sair do quarto)',
