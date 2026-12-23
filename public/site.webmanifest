@@ -1,0 +1,17 @@
+{
+  "name": "Hotel em Rio Branco — Guia de Hospedagem & Turismo no Acre",
+  "short_name": "Hotel Rio Branco",
+  "description": "Guia completo dos melhores hotéis em Rio Branco e no Acre, pontos turísticos e cotação direta no WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8F6F1",
+  "theme_color": "#0F382E",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

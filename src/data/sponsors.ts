@@ -7,7 +7,9 @@ export interface SponsorSlot {
   perk: string;
   image?: string;
   ctaLabel: string;
-  whatsappTarget: 'cubo' | 'zeroum';
+  whatsappTarget: 'cubo' | 'quiosque' | 'zeroum';
+  phoneDisplay?: string;
+  telHref?: string;
   segmentName: string;
 }
 
@@ -19,10 +21,12 @@ export const SPONSOR_SLOTS: SponsorSlot[] = [
     status: 'active',
     description:
       'Localizado exatamente em frente ao Cubo Hotel, no Parque do Tucumã. Serve café da manhã regional, tapiocas, sucos amazônicos e refeições em ambiente arborizado.',
-    perk: '10% de desconto exclusivo para hóspedes do Cubo Hotel',
+    perk: '10% de desconto exclusivo para hóspedes do Cubo Hotel · Tel/WhatsApp: (68) 99241-3580',
     image: '/images/cubo/quiosque-parque.jpg',
-    ctaLabel: 'Reservar no Cubo + Garantir Benefício',
-    whatsappTarget: 'cubo',
+    ctaLabel: 'WhatsApp Quiosque · (68) 99241-3580',
+    whatsappTarget: 'quiosque',
+    phoneDisplay: '(68) 99241-3580',
+    telHref: 'tel:+5568992413580',
     segmentName: 'Gastronomia',
   },
   {

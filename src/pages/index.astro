@@ -5,7 +5,7 @@ import HotelDirectory from '../components/HotelDirectory.astro';
 import TourismSection from '../components/TourismSection.astro';
 import SponsorsSection from '../components/SponsorsSection.astro';
 import FaqSection from '../components/FaqSection.astro';
-import { AGENCY_ZEROUM, CUBO_HOTEL, SITE, buildCuboWhatsAppUrl } from '../data/site';
+import { AGENCY_ZEROUM, CUBO_HOTEL, QUIOSQUE_PARQUE, SITE, buildCuboWhatsAppUrl } from '../data/site';
 import { RIO_BRANCO_HOTELS } from '../data/hotels';
 import { TOURIST_SPOTS } from '../data/tourism';
 import { SEO_CLUSTER_PAGES } from '../data/seoPages';
@@ -86,6 +86,18 @@ const homeGraph = {
         reviewCount: '899',
         bestRating: '5',
       },
+      review: {
+        '@type': 'Review',
+        author: { '@type': 'Organization', name: SITE.brandName },
+        datePublished: '2026-12-22',
+        reviewBody:
+          'Estrutura entregue em 2024 em frente ao Parque do Tucumã, a 12 minutos do Aeroporto RBR. Melhor equilíbrio entre modernidade, piscina até 21h, estacionamento grátis, política Pet-Friendly sem taxa e tarifa direta pelo WhatsApp.',
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: '4.9',
+          bestRating: '5',
+        },
+      },
       petsAllowed: true,
       availableLanguage: ['Portuguese', 'Spanish'],
       makesOffer: CUBO_HOTEL.suites.map((suite) => ({
@@ -127,6 +139,21 @@ const homeGraph = {
         description: s.description,
         image: `${siteOrigin}${s.image}`,
       })),
+    },
+    {
+      '@type': 'FoodEstablishment',
+      '@id': `${siteOrigin}/#quiosque-do-parque`,
+      name: QUIOSQUE_PARQUE.name,
+      telephone: '+55-68-99241-3580',
+      servesCuisine: 'Culinária Regional Acreana e Café da Manhã',
+      image: `${siteOrigin}/images/cubo/quiosque-parque.jpg`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Parque do Tucumã (em frente ao Cubo Hotel)',
+        addressLocality: 'Rio Branco',
+        addressRegion: 'AC',
+        addressCountry: 'BR',
+      },
     },
     {
       '@type': 'FAQPage',
@@ -281,6 +308,88 @@ const homeGraph = {
 
   <!-- Sponsors & Local Partners -->
   <SponsorsSection />
+
+  <!-- Deep Topical Authority Guide (Boosts Semantic SEO & Internal Linking) -->
+  <section class="py-16 sm:py-20 bg-white border-y border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">
+          Guia Definitivo de Hospedagem no Acre
+        </span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-forest mt-2">
+          Como escolher o melhor hotel em Rio Branco em 2026
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 text-sm text-obsidian/80 leading-relaxed">
+        <article class="space-y-3">
+          <h3 class="font-editorial text-2xl font-bold text-forest">
+            1. Localização: Aeroporto (RBR), BR-364 e Centro
+          </h3>
+          <p>
+            Quem chega pelo <strong>Aeroporto Internacional Plácido de Castro (RBR)</strong> muitas vezes pousa de madrugada devido às conexões com Brasília e Manaus. Ficar no eixo do <strong>Conjunto Universitário / Parque do Tucumã</strong> reduz o trajeto para apenas 12 minutos e evita o trânsito de pico do Centro.
+          </p>
+          <p>
+            Veja nosso comparativo completo em{' '}
+            <a href="/hotel-em-rio-branco-centro-vs-tucuma/" class="font-semibold text-terracotta hover:underline">
+              Centro vs. Parque do Tucumã
+            </a>{' '}
+            e o guia{' '}
+            <a href="/hotel-perto-do-aeroporto-rio-branco/" class="font-semibold text-terracotta hover:underline">
+              Hotel Perto do Aeroporto de Rio Branco
+            </a>.
+          </p>
+        </article>
+
+        <article class="space-y-3">
+          <h3 class="font-editorial text-2xl font-bold text-forest">
+            2. Conforto Real no Calor Amazônico & Pets
+          </h3>
+          <p>
+            Em Rio Branco, estrutura nova faz diferença imediata: ar-condicionado split silencioso, ducha quente confiável e <strong>piscina ao ar livre</strong> aberta até a noite para relaxar após compromissos na <strong>UFAC</strong>, órgãos públicos ou na <strong>Expoacre</strong>.
+          </p>
+          <p>
+            Confira nossos guias de{' '}
+            <a href="/hotel-com-piscina-rio-branco/" class="font-semibold text-terracotta hover:underline">
+              Hotéis com Piscina
+            </a>,{' '}
+            <a href="/hotel-pet-friendly-rio-branco/" class="font-semibold text-terracotta hover:underline">
+              Hotéis Pet-Friendly
+            </a>{' '}
+            e a{' '}
+            <a href="/cubo-hotel-rio-branco/" class="font-semibold text-terracotta hover:underline">
+              Avaliação Completa do Cubo Hotel
+            </a>.
+          </p>
+        </article>
+
+        <article class="space-y-3">
+          <h3 class="font-editorial text-2xl font-bold text-forest">
+            3. Tarifa Direta, Trabalho e Fronteira Interoceânica
+          </h3>
+          <p>
+            Reservar diretamente pelo WhatsApp do hotel elimina comissões de plataformas e libera atendimento humano 24h — essencial para{' '}
+            <a href="/hotel-corporativo-trabalho-rio-branco/" class="font-semibold text-terracotta hover:underline">
+              viagens corporativas
+            </a>, grupos e motoristas vindos do Peru e Bolívia pela <strong>Carretera Interoceánica</strong>.
+          </p>
+          <p>
+            Explore também os guias de{' '}
+            <a href="/hotel-barato-custo-beneficio-rio-branco/" class="font-semibold text-terracotta hover:underline">
+              Melhor Custo-Benefício
+            </a>,{' '}
+            <a href="/onde-ficar-em-rio-branco-bairros/" class="font-semibold text-terracotta hover:underline">
+              Melhores Bairros
+            </a>{' '}
+            e{' '}
+            <a href="/onde-ficar-expoacre-rio-branco/" class="font-semibold text-terracotta hover:underline">
+              Onde Ficar na Expoacre
+            </a>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- FAQ -->
   <FaqSection items={FAQ_ITEMS} />

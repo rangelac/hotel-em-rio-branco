@@ -90,6 +90,14 @@ export const CUBO_HOTEL = {
   ],
 } as const;
 
+export const QUIOSQUE_PARQUE = {
+  name: 'Quiosque do Parque (Parque do Tucumã)',
+  phoneDisplay: '(68) 99241-3580',
+  phoneRaw: '5568992413580',
+  telHref: 'tel:+5568992413580',
+  location: 'Parque do Tucumã · Em frente ao Cubo Hotel, Rio Branco – AC',
+} as const;
+
 export const AGENCY_ZEROUM = {
   name: 'Agência ZeroUm Digital',
   phoneDisplay: '(68) 99988-8883',
@@ -102,6 +110,12 @@ export function buildCuboWhatsAppUrl(message?: string): string {
   const defaultMsg =
     'Olá! Encontrei o Cubo Hotel no portal Hotel em Rio Branco e gostaria de consultar disponibilidade e tarifa direta.';
   return `https://wa.me/${CUBO_HOTEL.phoneRaw}?text=${encodeURIComponent(message || defaultMsg)}`;
+}
+
+export function buildQuiosqueWhatsAppUrl(message?: string): string {
+  const defaultMsg =
+    'Olá, Quiosque do Parque! Vi vocês no portal Hotel em Rio Branco e gostaria de informações sobre o café da manhã e cardápio (e o desconto de 10% para hóspedes do Cubo Hotel).';
+  return `https://wa.me/${QUIOSQUE_PARQUE.phoneRaw}?text=${encodeURIComponent(message || defaultMsg)}`;
 }
 
 export function buildSponsorWhatsAppUrl(segment?: string): string {

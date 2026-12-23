@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import WhatsAppSimulator from '../components/WhatsAppSimulator.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { SEO_CLUSTER_PAGES, type SeoClusterPage } from '../data/seoPages';
-import { CUBO_HOTEL, SITE, buildCuboWhatsAppUrl, buildSponsorWhatsAppUrl } from '../data/site';
+import { CUBO_HOTEL, QUIOSQUE_PARQUE, SITE, buildCuboWhatsAppUrl, buildQuiosqueWhatsAppUrl, buildSponsorWhatsAppUrl } from '../data/site';
 import { TOURIST_SPOTS } from '../data/tourism';
 
 export function getStaticPaths() {
@@ -209,6 +209,18 @@ const schemas = {
                     <p class="mt-auto text-xs text-forest/90 bg-alabaster rounded-lg p-2.5">
                       <strong>Dica:</strong> {spot.tip}
                     </p>
+                    {spot.id === 'parque-do-tucuma' && (
+                      <div class="mt-2 flex flex-wrap items-center gap-2">
+                        <a
+                          href={buildQuiosqueWhatsAppUrl()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-whatsapp hover:bg-whatsapp-dark text-white text-xs font-bold transition-colors"
+                        >
+                          WhatsApp Quiosque · {QUIOSQUE_PARQUE.phoneDisplay}
+                        </a>
+                      </div>
+                    )}
                     <p class="text-[10px] font-mono text-obsidian/45 mt-2">{spot.photoCredit}</p>
                   </div>
                 </article>

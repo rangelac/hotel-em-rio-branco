@@ -21,6 +21,130 @@ export interface SeoClusterPage {
 
 export const SEO_CLUSTER_PAGES: SeoClusterPage[] = [
   {
+    slug: 'cubo-hotel-rio-branco',
+    navTitle: 'Cubo Hotel (Review #1)',
+    metaTitle: 'Cubo Hotel Rio Branco: Vale a Pena? Telefone, WhatsApp, Fotos e Tarifas 2026',
+    metaDescription:
+      'Avaliação completa do Cubo Hotel em Rio Branco (AC): fotos reais, telefone e WhatsApp oficial (68) 99927-1123, endereço no Parque do Tucumã, preços das suítes e por que tem nota 4,9 no Google.',
+    eyebrow: 'Review Oficial 2026 · Nota 4,9 no Google (899+)',
+    h1: 'Cubo Hotel Rio Branco: Avaliação Completa, Fotos Reais, WhatsApp e Tarifa Direta',
+    lead: 'Inaugurado em 2024 em frente ao Parque do Tucumã, o Cubo Hotel se tornou rapidamente o hotel mais bem avaliado de Rio Branco. Veja todos os detalhes antes de reservar.',
+    heroImage: '/images/cubo/hero-piscina.jpg',
+    heroImageAlt: 'Foto real da piscina ao ar livre e fachada moderna do Cubo Hotel em Rio Branco, Acre',
+    cuboAngleTitle: 'Resumo técnico do Cubo Hotel Rio Branco (dados verificados)',
+    cuboAngleBullets: [
+      'WhatsApp oficial de reservas 24h: (68) 99927-1123 · Site: cubohotel.com.br',
+      'Endereço: Rua Bem-te-vi, 285 – Conj. Universitário (em frente ao Parque do Tucumã)',
+      'Avaliações verificadas: 4,9 ★ no Google (899+), 4,8 ★ TripAdvisor e 8,6 Fabuloso no Booking',
+      'Diárias diretas a partir de R$ 165 (Casal), R$ 175 (Premium) e R$ 185 (Triplo)',
+      'Piscina até 21h, estacionamento privativo grátis, Pet-Friendly sem taxa e 10% off no Quiosque do Parque ((68) 99241-3580)',
+    ],
+    whatsappPrefill:
+      'Olá! Li a avaliação completa do Cubo Hotel no portal Hotel em Rio Branco e quero consultar disponibilidade e tarifa direta.',
+    sections: [
+      {
+        heading: 'O Cubo Hotel Rio Branco realmente vale a pena?',
+        paragraphs: [
+          'Sim — especialmente para quem valoriza construção nova (2024), limpeza impecável, colchões novos, ar-condicionado split silencioso e localização livre do trânsito pesado do Centro.',
+          'Outro diferencial muito citado nas mais de 899 avaliações no Google é o conjunto de benefícios sem cobrança oculta: estacionamento gratuito, política Pet-Friendly sem taxa adicional, piscina iluminada até 21h e recepção bilíngue 24h (Português e Espanhol).',
+        ],
+      },
+      {
+        heading: 'Café da manhã no Quiosque do Parque (em frente ao hotel)',
+        paragraphs: [
+          'Em vez de um buffet genérico, o Cubo Hotel mantém parceria com o tradicional Quiosque do Parque, localizado literalmente atravessando a rua no Parque do Tucumã. Hóspedes do Cubo ganham 10% de desconto no café regional, tapiocas e refeições — e podem falar direto no WhatsApp do Quiosque: (68) 99241-3580.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Qual é o telefone e WhatsApp oficial do Cubo Hotel em Rio Branco?',
+        a: 'O WhatsApp oficial do Cubo Hotel Rio Branco para reservas diretas e atendimento 24 horas é +55 (68) 99927-1123.',
+      },
+      {
+        q: 'Qual o endereço exato do Cubo Hotel Rio Branco?',
+        a: 'O hotel fica na Rua Bem-te-vi, 285 – Conjunto Universitário, Rio Branco – AC, CEP 69917-682, em frente ao Parque do Tucumã e a 12 minutos do Aeroporto Internacional (RBR).',
+      },
+    ],
+  },
+  {
+    slug: 'hotel-corporativo-trabalho-rio-branco',
+    navTitle: 'Viagem a Trabalho',
+    metaTitle: 'Hotel Corporativo em Rio Branco (AC): Viagem a Trabalho e Empresas 2026',
+    metaDescription:
+      'Viajando a trabalho para Rio Branco? Veja o melhor hotel corporativo com Wi-Fi fibra, mesa executiva, estacionamento grátis, nota fiscal e tarifa direta para empresas.',
+    eyebrow: 'Viagem a Negócios · Empresas & Servidores',
+    h1: 'Hotel Corporativo em Rio Branco: Onde Ficar em Viagem a Trabalho',
+    lead: 'Para representantes comerciais, auditores, servidores públicos, pesquisadores e equipes em viagem ao Acre, eficiência logística, silêncio e internet estável valem ouro.',
+    heroImage: '/images/cubo/suite-workspace.jpg',
+    heroImageAlt: 'Estação de trabalho executiva com Wi-Fi fibra nas suítes do Cubo Hotel Rio Branco',
+    cuboAngleTitle: 'Por que empresas escolhem o Cubo Hotel em Rio Branco',
+    cuboAngleBullets: [
+      'Bancada executiva dedicada em todas as suítes + Wi-Fi Fibra estável para reuniões em vídeo',
+      'Saída imediata para o Aeroporto RBR (12 min), UFAC (4 min), Via Verde Shopping e BR-364',
+      'Suítes silenciosas (construção 2024) e estacionamento privativo gratuito para carros da frota',
+      'Recepção 24h preparada para chegadas em voos noturnos e emissão rápida para empresas',
+      'Tarifa direta corporativa negociada na hora pelo WhatsApp (sem taxa de intermediários)',
+    ],
+    whatsappPrefill:
+      'Olá! Vim pelo guia de Hotel Corporativo (Hotel em Rio Branco) e quero consultar tarifa para viagem a trabalho / empresa no Cubo Hotel.',
+    sections: [
+      {
+        heading: 'Checklist para viagens corporativas em Rio Branco',
+        paragraphs: [
+          'Quem viaja a trabalho para o Acre normalmente chega em voos noturnos e tem agenda cheia logo cedo. Ficar no eixo do Conjunto Universitário reduz deslocamentos e facilita saídas tanto para o Centro quanto para o interior (BR-364 e BR-317).',
+        ],
+        bullets: [
+          'Confirme disponibilidade de suíte Padrão Casal Premium ou Triplo se vier com equipe.',
+          'Consulte condições especiais para múltiplas diárias ou convênio empresarial direto no WhatsApp.',
+          'Lembre do fuso horário do Acre (-2h de Brasília) ao agendar chamadas com matrizes no Sudeste/Sul.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'O Cubo Hotel atende empresas e emite nota fiscal para reembolso corporativo?',
+        a: 'Sim, o Cubo Hotel atende regularmente viajantes corporativos e empresas. Basta informar os dados de faturamento diretamente no WhatsApp (68) 99927-1123.',
+      },
+    ],
+  },
+  {
+    slug: 'hotel-em-rio-branco-centro-vs-tucuma',
+    navTitle: 'Centro vs Tucumã',
+    metaTitle: 'Hotel no Centro de Rio Branco ou no Parque do Tucumã? Comparativo 2026',
+    metaDescription:
+      'Em dúvida entre ficar em hotel no Centro de Rio Branco ou na região do Conjunto Universitário / Tucumã? Compare distância do aeroporto, silêncio, piscina e preços.',
+    eyebrow: 'Decisão Inteligente · Centro vs Zona Universitária',
+    h1: 'Hotel no Centro de Rio Branco ou no Conjunto Universitário / Tucumã?',
+    lead: 'Muitos viajantes pesquisam primeiro "hotel no centro de Rio Branco", mas descobrem que a região do Parque do Tucumã oferece hotéis mais novos, menos trânsito e metade do tempo até o aeroporto.',
+    heroImage: '/images/turismo/palacio-rio-branco.jpg',
+    heroImageAlt: 'Foto real ao entardecer do Palácio Rio Branco no centro histórico do Acre',
+    cuboAngleTitle: 'Quando o Conjunto Universitário (Cubo Hotel) supera o Centro',
+    cuboAngleBullets: [
+      'Aeroporto RBR em 12 min (contra 25–30 min saindo do Centro em horário de pico)',
+      'Estrutura entregue em 2024 — hotéis do Centro em sua maioria têm décadas de construção',
+      'Noites muito mais silenciosas e estacionamento privativo gratuito sem stress de rua',
+      'A apenas 14 min de carro do Palácio Rio Branco, Gameleira e Novo Mercado Velho quando quiser passear',
+    ],
+    whatsappPrefill:
+      'Olá! Li o comparativo Centro vs Tucumã no portal Hotel em Rio Branco e quero consultar disponibilidade no Cubo Hotel.',
+    sections: [
+      {
+        heading: 'Quando ficar no Centro e quando escolher o Conjunto Universitário?',
+        paragraphs: [
+          'Ficar no Centro (Diff Hotel, Nobile Gran Lumni, Terra Verde, Guapindaia ou Inácio Palace) faz sentido principalmente se todos os seus compromissos forem a pé em repartições ou bancos centrais.',
+          'Já se você chega pelo Aeroporto RBR, está de carro alugado, vai à UFAC/Via Verde Shopping, viaja com pet ou quer um hotel realmente novo com piscina até 21h, o Conjunto Universitário / Parque do Tucumã — com o Cubo Hotel — entrega muito mais conforto e custo-benefício.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Ficar no Conjunto Universitário é longe do Centro Histórico de Rio Branco?',
+        a: 'Não! Do Cubo Hotel (Conjunto Universitário) até o Palácio Rio Branco, Passarela Joaquim Macedo e Novo Mercado Velho são apenas 14 a 15 minutos de carro.',
+      },
+    ],
+  },
+  {
     slug: 'hotel-perto-do-aeroporto-rio-branco',
     navTitle: 'Perto do Aeroporto (RBR)',
     metaTitle: 'Hotel Perto do Aeroporto de Rio Branco (RBR) — Guia 2026',

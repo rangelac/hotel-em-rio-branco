@@ -22,7 +22,7 @@ export const TOURIST_SPOTS: TouristSpot[] = [
     highlight: 'Vizinho do Cubo Hotel',
     description:
       'Um dos espaços verdes mais agradáveis da zona universitária de Rio Branco, com pista de caminhada sombreada, áreas de convivência e o tradicional Quiosque do Parque.',
-    tip: 'Hóspedes do Cubo Hotel atravessam a rua para caminhar pela manhã e têm 10% de desconto no café da manhã regional do Quiosque do Parque.',
+    tip: 'Hóspedes do Cubo Hotel atravessam a rua para caminhar pela manhã e têm 10% de desconto no café da manhã regional do Quiosque do Parque — WhatsApp/Tel: (68) 99241-3580.',
     image: '/images/cubo/quiosque-parque.jpg',
     imageAlt: 'Área verde e Quiosque do Parque no Parque do Tucumã em Rio Branco, em frente ao Cubo Hotel',
     photoCredit: 'Foto real · Cubo Hotel / Parque do Tucumã',
@@ -51,8 +51,8 @@ export const TOURIST_SPOTS: TouristSpot[] = [
       'Sede histórica do governo do Acre em estilo neoclássico, inaugurada em 1930. Abriga exposições permanentes sobre a Revolução Acreana, o ciclo da borracha e a formação do estado.',
     tip: 'Combine a visita com o Memorial dos Autonomistas e a Praça dos Povos da Floresta, que ficam ao lado.',
     image: '/images/turismo/palacio-rio-branco.jpg',
-    imageAlt: 'Foto real da fachada neoclássica do Palácio Rio Branco no centro histórico do Acre',
-    photoCredit: 'Foto: Assis Lima / MTur Destinos',
+    imageAlt: 'Foto real ao entardecer do Palácio Rio Branco iluminado com fonte na praça no centro histórico do Acre',
+    photoCredit: 'Foto real · Palácio Rio Branco, Acre',
   },
   {
     id: 'calcadao-gameleira',
