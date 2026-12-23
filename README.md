@@ -15,7 +15,7 @@ Portal editorial de hospedagem, turismo e serviços locais de Rio Branco e do Ac
   - `/es/` — Landing page em espanhol (rota Carretera Interoceánica Peru / Bolívia)
 - **Dados Estruturados (Schema.org JSON-LD):** `WebSite`, `Hotel` (AggregateRating 4.9 / 899), `ItemList`, `BreadcrumbList`, `FAQPage` + `sitemap-index.xml` automático e `robots.txt`.
 - **Conversão Direta:** Simulador de datas/hóspedes que abre o WhatsApp do Cubo Hotel `(68) 99927-1123` com mensagem pronta e origem identificada + links para `cubohotel.com.br` e Omnibees.
-- **Patrocinadores:** Espaço comercial com cotas exclusivas direcionando para o WhatsApp da **Agência ZeroUm Digital** `(68) 99988-8883`.
+- **Patrocinadores:** Espaço comercial com cotas exclusivas direcionando para o WhatsApp da **Agência ZeroUm Digital** `(68) 9988-8883`.
 
 ## Desenvolvimento
 ```bash

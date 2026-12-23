@@ -102,6 +102,6 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Como funciona o espaço para patrocinadores no portal Hotel em Rio Branco?',
-    a: 'Empresas locais de Rio Branco e do Acre (locadoras, transfers, restaurantes, agências de turismo e serviços) podem contratar cotas exclusivas por segmento falando diretamente com a Agência ZeroUm Digital pelo WhatsApp (68) 99988-8883.',
+    a: 'Empresas locais de Rio Branco e do Acre (locadoras, transfers, restaurantes, agências de turismo e serviços) podem contratar cotas exclusivas por segmento falando diretamente com a Agência ZeroUm Digital pelo WhatsApp (68) 9988-8883.',
   },
 ];

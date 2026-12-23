@@ -100,8 +100,8 @@ export const QUIOSQUE_PARQUE = {
 
 export const AGENCY_ZEROUM = {
   name: 'Agência ZeroUm Digital',
-  phoneDisplay: '(68) 99988-8883',
-  phoneRaw: '556899988883',
+  phoneDisplay: '(68) 9988-8883',
+  phoneRaw: '556899888883',
   email: 'contato@agenciazeroumdigital.com.br',
   website: 'https://agenciazeroumdigital.com.br',
 } as const;
