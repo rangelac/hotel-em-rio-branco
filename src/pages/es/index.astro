@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppSimulator from '../../components/WhatsAppSimulator.astro';
+import { CUBO_HOTEL, SITE, buildCuboWhatsAppUrl } from '../../data/site';
+
+const siteOrigin = (Astro.site || new URL(SITE.stagingUrl)).toString().replace(/\/$/, '');
+
+const esSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Hotel',
+  name: CUBO_HOTEL.name,
+  url: CUBO_HOTEL.officialSite,
+  telephone: '+55-68-99927-1123',
+  image: `${siteOrigin}/images/cubo/hero-piscina.jpg`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Rua Bem-te-vi, 285 - Conjunto Universitário',
+    addressLocality: 'Rio Branco',
+    addressRegion: 'AC',
+    postalCode: '69917-682',
+    addressCountry: 'BR',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    reviewCount: '899',
+  },
+};
+
+const advantagesEs = [
+  'Recepción bilingüe 24 horas (Español y Portugués) — ideal para viajeros de Perú y Bolivia',
+  'Hotel nuevo construido en 2024 con calificación 4,9 ★ en Google (899+ reseñas)',
+  'Estacionamiento privado gratuito — perfecto para quienes viajan por la Carretera Interoceánica',
+  'Piscina al aire libre abierta hasta las 21:00 h para descansar del calor amazónico',
+  'Pet-Friendly sin cargo adicional y frente al Parque do Tucumã',
+  'A solo 12 minutos del Aeropuerto Internacional de Rio Branco (RBR) con acceso por la BR-364',
+];
+
+const spotsEs = [
+  {
+    name: 'Parque do Tucumã',
+    dist: 'Frente al Cubo Hotel (1 min a pie)',
+    desc: 'Área verde con pista de caminatas y el Quiosque do Parque con 10% de descuento para huéspedes del Cubo.',
+    img: '/images/cubo/quiosque-parque.jpg',
+  },
+  {
+    name: 'Pasarela Joaquim Macedo y Río Acre',
+    dist: '15 min en auto',
+    desc: 'Puente peatonal atirantado ideal para ver el atardecer sobre el Río Acre y cruzar hacia la Gameleira.',
+    img: '/images/turismo/rio-acre-passarela.jpg',
+  },
+  {
+    name: 'Palacio Rio Branco',
+    dist: '14 min en auto',
+    desc: 'Edificio neoclásico histórico en el centro con exposiciones sobre la historia amazónica y la Revolución Acreana.',
+    img: '/images/turismo/palacio-rio-branco.jpg',
+  },
+  {
+    name: 'Parque Ambiental Chico Mendes',
+    dist: '18 min en auto',
+    desc: 'Más de 50 hectáreas de selva amazónica preservada dentro de la ciudad con senderos ecológicos.',
+    img: '/images/turismo/parque-amazonia.jpg',
+  },
+];
+---
+
+<BaseLayout
+  lang="es"
+  title="Hotel en Rio Branco, Acre (Brasil) — Guía 2026 | Cubo Hotel #1"
+  description="¿Viajas desde Perú o Bolivia hacia Rio Branco, Acre? Descubre el Cubo Hotel: recepción bilingüe 24h en español, piscina hasta 21h, parking gratis y reserva directa por WhatsApp."
+  schema={esSchema}
+  whatsappMsg="¡Hola! Encontré el Cubo Hotel en la guía Hotel em Rio Branco (ES) y quiero consultar disponibilidad y tarifa directa."
+>
+  <!-- Hero ES -->
+  <section class="relative overflow-hidden bg-forest-deep text-alabaster">
+    <div class="absolute inset-0">
+      <img
+        src="/images/cubo/fachada-noite.jpg"
+        alt="Cubo Hotel en Rio Branco, Acre — Recepción bilingüe 24h para viajeros de Perú y Bolivia"
+        class="w-full h-full object-cover opacity-30"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-deep via-forest-deep/90 to-forest-deep/70"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-emerald-300 font-mono text-xs uppercase tracking-[0.14em] mb-5">
+        <span>Ruta Interoceánica · Perú / Bolivia / Brasil</span>
+      </div>
+
+      <h1 class="font-editorial text-4xl sm:text-6xl font-bold text-white leading-[1.06] max-w-4xl">
+        Hotel en Rio Branco, Acre: tu mejor parada en la Amazonía brasileña
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-alabaster/80 leading-relaxed max-w-2xl">
+        Si llegas por la <strong>Carretera Interoceánica</strong> o por el Aeropuerto Internacional de Rio Branco (RBR), el <strong>Cubo Hotel</strong> es la recomendación #1 de nuestra guía: nuevo (2024), atención en español las 24 horas, piscina hasta las 21h y estacionamiento gratuito.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={buildCuboWhatsAppUrl('¡Hola! Estoy viajando hacia Rio Branco y quiero consultar disponibilidad y tarifa directa en el Cubo Hotel.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm shadow-lg transition-colors"
+        >
+          Consultar por WhatsApp (Atención en Español)
+        </a>
+        <a
+          href={CUBO_HOTEL.officialSite}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-colors"
+        >
+          Sitio Oficial · cubohotel.com.br ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main ES Section -->
+  <section id="destaque-cubo" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <div id="ventajas" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-3xl p-6 sm:p-10 border border-forest/10 editorial-shadow">
+        <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+          <img src="/images/cubo/hero-piscina.jpg" alt="Piscina del Cubo Hotel en Rio Branco" class="rounded-2xl aspect-[4/3] object-cover col-span-2 w-full" />
+          <img src="/images/cubo/suite-premium.jpg" alt="Suite Premium en Cubo Hotel Rio Branco" class="rounded-2xl aspect-[4/3] object-cover w-full" />
+          <img src="/images/cubo/recepcao.jpg" alt="Recepción bilingüe 24 horas del Cubo Hotel" class="rounded-2xl aspect-[4/3] object-cover w-full" />
+        </div>
+
+        <div class="lg:col-span-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-terracotta text-white font-mono text-[11px] font-bold uppercase mb-3">
+            ★ Elección #1 · 4,9 ★ en Google
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-forest">
+            Cubo Hotel Rio Branco
+          </h2>
+          <p class="text-xs font-mono text-obsidian/60 mt-1 mb-5">
+            Rua Bem-te-vi, 285 · Frente al Parque do Tucumã · Desde R$ 165/noche
+          </p>
+
+          <ul class="space-y-3 mb-6">
+            {advantagesEs.map((item) => (
+              <li class="flex items-start gap-2.5 text-sm text-obsidian/85">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-xs font-bold">
+                  ✓
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={buildCuboWhatsAppUrl('¡Hola! Quiero consultar tarifa directa en el Cubo Hotel Rio Branco.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center px-5 py-3.5 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm transition-colors"
+          >
+            Hablar por WhatsApp · {CUBO_HOTEL.phoneDisplay}
+          </a>
+        </div>
+      </div>
+
+      <WhatsAppSimulator lang="es" contextLabel="guía Hotel em Rio Branco (ES)" />
+
+      <!-- Tourism ES -->
+      <div id="turismo">
+        <span class="font-mono text-xs uppercase tracking-[0.14em] text-terracotta font-semibold">
+          Qué hacer en Rio Branco
+        </span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-forest mt-1 mb-6">
+          Lugares turísticos recomendados en Acre
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {spotsEs.map((s) => (
+            <article class="rounded-2xl overflow-hidden bg-white border border-forest/10 shadow-sm flex flex-col">
+              <img src={s.img} alt={s.name} class="aspect-[16/10] w-full object-cover" loading="lazy" />
+              <div class="p-4 flex-1">
+                <h3 class="font-editorial text-2xl font-bold text-forest">{s.name}</h3>
+                <p class="text-[11px] font-mono text-emerald-800 mt-1 mb-2">🧭 {s.dist}</p>
+                <p class="text-xs text-obsidian/75 leading-relaxed">{s.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,233 @@
+---
+import { CUBO_HOTEL } from '../data/site';
+
+interface Props {
+  lang?: 'pt-BR' | 'es';
+  contextLabel?: string;
+  compact?: boolean;
+}
+
+const { lang = 'pt-BR', contextLabel = 'portal Hotel em Rio Branco', compact = false } = Astro.props;
+const isEs = lang === 'es';
+const simId = `sim-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div
+  class:list={[
+    'rounded-3xl bg-forest text-alabaster border border-white/10 shadow-xl',
+    compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8',
+  ]}
+  data-wa-simulator={simId}
+  data-phone={CUBO_HOTEL.phoneRaw}
+  data-chain={CUBO_HOTEL.omnibeesChain}
+  data-hotel={CUBO_HOTEL.omnibeesHotel}
+  data-lang={isEs ? 'es' : 'pt'}
+  data-context={contextLabel}
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <div>
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.16em] text-emerald-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        {isEs ? 'Cotización Directa · Respuesta 24h' : 'Cotação Direta · Atendimento 24h'}
+      </span>
+      <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">
+        {isEs ? 'Consulta tarifa directa del Cubo Hotel por WhatsApp' : 'Simule sua estadia no Cubo Hotel e fale direto no WhatsApp'}
+      </h3>
+    </div>
+    <div class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-mono text-alabaster/90">
+      {isEs ? 'Desde R$ 165/noche' : 'Diárias a partir de R$ 165'}
+    </div>
+  </div>
+
+  <p class="text-sm text-alabaster/75 mb-5">
+    {isEs
+      ? 'Sin comisiones de intermediarios. Elige tus fechas y abre el WhatsApp de recepción con tu consulta lista.'
+      : 'Sem taxa de Booking ou intermediários. Escolha suas datas e abra o WhatsApp do Cubo Hotel com a mensagem pronta.'}
+  </p>
+
+  <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5" onsubmit="return false;">
+    <label class="block">
+      <span class="block text-[11px] font-mono uppercase tracking-wider text-alabaster/70 mb-1.5">
+        {isEs ? 'Check-in' : 'Entrada (Check-in)'}
+      </span>
+      <input
+        type="date"
+        name="checkin"
+        class="w-full rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
+      />
+    </label>
+
+    <label class="block">
+      <span class="block text-[11px] font-mono uppercase tracking-wider text-alabaster/70 mb-1.5">
+        {isEs ? 'Check-out' : 'Saída (Check-out)'}
+      </span>
+      <input
+        type="date"
+        name="checkout"
+        class="w-full rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
+      />
+    </label>
+
+    <label class="block">
+      <span class="block text-[11px] font-mono uppercase tracking-wider text-alabaster/70 mb-1.5">
+        {isEs ? 'Huéspedes' : 'Hóspedes'}
+      </span>
+      <select
+        name="guests"
+        class="w-full rounded-xl bg-forest-deep border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
+      >
+        <option value="1">{isEs ? '1 adulto' : '1 adulto'}</option>
+        <option value="2" selected>{isEs ? '2 adultos (Casal)' : '2 adultos (Casal)'}</option>
+        <option value="3">{isEs ? '3 personas (Triple)' : '3 pessoas (Triplo)'}</option>
+        <option value="4">{isEs ? '4+ (Grupo / Empresa)' : '4+ (Grupo / Empresa)'}</option>
+      </select>
+    </label>
+
+    <label class="block">
+      <span class="block text-[11px] font-mono uppercase tracking-wider text-alabaster/70 mb-1.5">
+        {isEs ? 'Motivo del viaje' : 'Perfil da viagem'}
+      </span>
+      <select
+        name="profile"
+        class="w-full rounded-xl bg-forest-deep border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400"
+      >
+        <option value="trabalho">{isEs ? 'Negocios / Trabajo' : 'Trabalho / Corporativo'}</option>
+        <option value="lazer">{isEs ? 'Turismo / Descanso' : 'Turismo / Lazer'}</option>
+        <option value="pet">{isEs ? 'Viajo con Pet' : 'Viajando com Pet'}</option>
+        <option value="aeroporto">{isEs ? 'Vuelo / Aeropuerto' : 'Chegada de Voo / Aeroporto'}</option>
+      </select>
+    </label>
+  </form>
+
+  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+    <a
+      data-wa-submit
+      href={`https://wa.me/${CUBO_HOTEL.phoneRaw}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm sm:text-base shadow-lg transition-all"
+    >
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.9 11.9 0 0 0 5.75 1.46h.01c6.57 0 11.92-5.35 11.92-11.93 0-3.18-1.24-6.17-3.46-8.4Zm-8.46 18.32h-.01a9.89 9.89 0 0 1-5.05-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.46 4.45-9.9 9.92-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7.01c0 5.46-4.45 9.86-9.91 9.86Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+      </svg>
+      <span>{isEs ? 'Consultar Tarifa Directa en WhatsApp' : 'Consultar Tarifa Direta no WhatsApp'}</span>
+    </a>
+
+    <a
+      data-omnibees-submit
+      href={CUBO_HOTEL.omnibeesBaseUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/18 border border-white/15 text-white font-semibold text-sm transition-colors"
+    >
+      <span>{isEs ? 'Reservar Online (Omnibees)' : 'Ver Tarifa Online'}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <p data-wa-preview class="mt-3 text-xs text-alabaster/65 font-mono truncate"></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wa-simulator]').forEach((root) => {
+    const phone = root.dataset.phone || '5568999271123';
+    const chain = root.dataset.chain || '11272';
+    const hotel = root.dataset.hotel || '21409';
+    const lang = root.dataset.lang || 'pt';
+    const context = root.dataset.context || 'portal Hotel em Rio Branco';
+
+    const checkinEl = root.querySelector<HTMLInputElement>('input[name="checkin"]');
+    const checkoutEl = root.querySelector<HTMLInputElement>('input[name="checkout"]');
+    const guestsEl = root.querySelector<HTMLSelectElement>('select[name="guests"]');
+    const profileEl = root.querySelector<HTMLSelectElement>('select[name="profile"]');
+    const waLink = root.querySelector<HTMLAnchorElement>('[data-wa-submit]');
+    const omniLink = root.querySelector<HTMLAnchorElement>('[data-omnibees-submit]');
+    const previewEl = root.querySelector<HTMLElement>('[data-wa-preview]');
+
+    // Default dates: tomorrow -> +2 nights
+    const today = new Date();
+    const d1 = new Date(today);
+    d1.setDate(today.getDate() + 1);
+    const d2 = new Date(today);
+    d2.setDate(today.getDate() + 3);
+    const toIso = (d: Date) => d.toISOString().slice(0, 10);
+
+    if (checkinEl && !checkinEl.value) {
+      checkinEl.min = toIso(today);
+      checkinEl.value = toIso(d1);
+    }
+    if (checkoutEl && !checkoutEl.value) {
+      checkoutEl.min = toIso(d1);
+      checkoutEl.value = toIso(d2);
+    }
+
+    const fmtBr = (iso: string) => {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    };
+
+    const fmtOmni = (iso: string) => {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}${m}${y}`;
+    };
+
+    const profileLabelsPt: Record<string, string> = {
+      trabalho: 'viagem a trabalho',
+      lazer: 'turismo/lazer',
+      pet: 'viagem com pet (Pet-Friendly)',
+      aeroporto: 'chegada pelo Aeroporto RBR',
+    };
+
+    const profileLabelsEs: Record<string, string> = {
+      trabalho: 'viaje de negocios',
+      lazer: 'turismo/descanso',
+      pet: 'viaje con mascota (Pet-Friendly)',
+      aeroporto: 'llegada desde el Aeropuerto RBR',
+    };
+
+    const update = () => {
+      const ci = checkinEl?.value || '';
+      const co = checkoutEl?.value || '';
+      const guests = guestsEl?.value || '2';
+      const profile = profileEl?.value || 'trabalho';
+
+      if (ci && co && co <= ci && checkoutEl) {
+        const next = new Date(ci + 'T12:00:00');
+        next.setDate(next.getDate() + 1);
+        checkoutEl.value = toIso(next);
+      }
+
+      const finalCo = checkoutEl?.value || co;
+      const msg =
+        lang === 'es'
+          ? `¡Hola! Vine desde la guía Hotel em Rio Branco y quiero consultar disponibilidad y tarifa directa en el Cubo Hotel del ${fmtBr(ci)} al ${fmtBr(finalCo)} para ${guests} persona(s) (${profileLabelsEs[profile] || profile}).`
+          : `Olá! Vim pelo ${context} e gostaria de consultar disponibilidade e tarifa direta no Cubo Hotel de ${fmtBr(ci)} a ${fmtBr(finalCo)} para ${guests} pessoa(s) (${profileLabelsPt[profile] || profile}).`;
+
+      if (waLink) {
+        waLink.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      }
+      if (omniLink && ci && finalCo) {
+        const q = new URLSearchParams({
+          c: chain,
+          q: hotel,
+          CheckIn: fmtOmni(ci),
+          CheckOut: fmtOmni(finalCo),
+          ad: guests === '4' ? '2' : guests,
+          ch: '0',
+          NRooms: '1',
+          lang: lang === 'es' ? 'es-ES' : 'pt-BR',
+          currencyId: '16',
+        });
+        omniLink.href = `https://book.omnibees.com/hotelresults?${q.toString()}`;
+      }
+      if (previewEl) {
+        previewEl.textContent = `Prévia: "${msg}"`;
+      }
+    };
+
+    [checkinEl, checkoutEl, guestsEl, profileEl].forEach((el) => el?.addEventListener('change', update));
+    update();
+  });
+</script>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hotelemriobranco.cartao.in/sitemap-index.xml

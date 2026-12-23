@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildCuboWhatsAppUrl } from '../data/site';
+---
+
+<BaseLayout
+  title="Página não encontrada — Hotel em Rio Branco"
+  description="Guia completo de hotéis em Rio Branco e no Acre."
+>
+  <section class="max-w-3xl mx-auto px-4 py-24 text-center">
+    <span class="font-mono text-xs uppercase tracking-widest text-terracotta font-semibold">Erro 404</span>
+    <h1 class="font-editorial text-5xl font-bold text-forest mt-2">Página não encontrada</h1>
+    <p class="text-obsidian/75 mt-4 mb-8">
+      O endereço que você procurou não existe, mas você pode voltar para o guia completo de hotéis em Rio Branco ou consultar tarifa direta no Cubo Hotel.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="/" class="px-6 py-3 rounded-full bg-forest text-white font-semibold text-sm hover:bg-forest-soft">
+        Ir para o Guia Principal
+      </a>
+      <a
+        href={buildCuboWhatsAppUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-6 py-3 rounded-full bg-whatsapp text-white font-bold text-sm hover:bg-whatsapp-dark"
+      >
+        WhatsApp Cubo Hotel
+      </a>
+    </div>
+  </section>
+</BaseLayout>

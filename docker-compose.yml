@@ -1,0 +1,17 @@
+services:
+  hotel-em-rio-branco-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SITE_URL: ${SITE_URL:-https://hotelemriobranco.cartao.in}
+    container_name: hotel-em-rio-branco-web
+    restart: unless-stopped
+    networks:
+      - caddy_proxy
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  caddy_proxy:
+    external: true

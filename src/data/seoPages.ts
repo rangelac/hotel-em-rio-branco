@@ -1,0 +1,274 @@
+export interface SeoClusterPage {
+  slug: string;
+  navTitle: string;
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  h1: string;
+  lead: string;
+  heroImage: string;
+  heroImageAlt: string;
+  cuboAngleTitle: string;
+  cuboAngleBullets: string[];
+  whatsappPrefill: string;
+  sections: {
+    heading: string;
+    paragraphs: string[];
+    bullets?: string[];
+  }[];
+  faq: { q: string; a: string }[];
+}
+
+export const SEO_CLUSTER_PAGES: SeoClusterPage[] = [
+  {
+    slug: 'hotel-perto-do-aeroporto-rio-branco',
+    navTitle: 'Perto do Aeroporto (RBR)',
+    metaTitle: 'Hotel Perto do Aeroporto de Rio Branco (RBR) — Guia 2026',
+    metaDescription:
+      'Procurando hotel perto do Aeroporto Internacional Plácido de Castro (RBR) em Rio Branco? Veja opções com acesso rápido pela BR-364, recepção 24h e tarifa direta no WhatsApp.',
+    eyebrow: 'Guia Aeroporto RBR · Acesso BR-364',
+    h1: 'Hotel Perto do Aeroporto de Rio Branco (RBR): Onde Ficar sem Trânsito',
+    lead: 'Os voos para Rio Branco costumam chegar tarde da noite ou de madrugada. Escolher um hotel novo, com recepção 24h e acesso direto pela BR-364 faz toda a diferença no seu descanso.',
+    heroImage: '/images/cubo/fachada-noite.jpg',
+    heroImageAlt: 'Fachada iluminada do Cubo Hotel em Rio Branco com recepção 24h próximo ao Aeroporto',
+    cuboAngleTitle: 'Por que o Cubo Hotel é a #1 escolha para quem chega pelo Aeroporto (RBR)',
+    cuboAngleBullets: [
+      'Apenas ~12 minutos do Aeroporto Internacional Plácido de Castro (contra 25–30 min até o Centro)',
+      'Recepção bilíngue 24 horas preparada para check-in em voos noturnos e de madrugada',
+      'Estacionamento privativo gratuito para quem aluga carro no aeroporto',
+      'Suítes novas (construção 2024), silenciosas e com ar-condicionado split eficiente',
+      'Consulta rápida de disponibilidade e late check-out direto no WhatsApp',
+    ],
+    whatsappPrefill:
+      'Olá! Vim pelo guia Hotel Perto do Aeroporto (Hotel em Rio Branco) e quero consultar disponibilidade no Cubo Hotel para minha chegada em voo.',
+    sections: [
+      {
+        heading: 'Qual é a distância real do Aeroporto Plácido de Castro até os hotéis?',
+        paragraphs: [
+          'O Aeroporto Internacional de Rio Branco (RBR) fica na zona rural, a cerca de 18 km da região central pela BR-364. Não existem hotéis colados no terminal de embarque — por isso, a região do Conjunto Universitário / Tucumã é a opção mais inteligente para economizar tempo.',
+          'Enquanto hotéis do Centro levam de 25 a 30 minutos em horário de pico, o Cubo Hotel (Rua Bem-te-vi, 285 — em frente ao Parque do Tucumã) fica a cerca de 12 minutos do aeroporto, já no eixo da BR-364.',
+        ],
+      },
+      {
+        heading: 'O que conferir antes de reservar para voos de madrugada no Acre',
+        paragraphs: [
+          'Muitas conexões vindas de Brasília, São Paulo e Manaus pousam em Rio Branco entre 23h e 03h (lembrando que o Acre está 2 horas atrás do horário de Brasília).',
+        ],
+        bullets: [
+          'Confirme recepção 24h ativa para evitar contratempos no check-in noturno.',
+          'Se for alugar carro no terminal, priorize estacionamento gratuito no hotel.',
+          'Chame o hotel direto no WhatsApp antes de embarcar para avisar seu horário de pouso e garantir sua suíte pronta.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Qual o hotel mais perto do Aeroporto de Rio Branco (RBR)?',
+        a: 'Os hotéis mais bem posicionados no eixo do aeroporto ficam na região do Conjunto Universitário e Tucumã, com destaque para o Cubo Hotel (12 min de carro pela BR-364) e o ibis Rio Branco (~16 min).',
+      },
+      {
+        q: 'O Cubo Hotel faz check-in de madrugada para voos que chegam tarde?',
+        a: 'Sim, o Cubo Hotel possui recepção bilíngue 24 horas. Basta avisar o horário estimado de chegada pelo WhatsApp (68) 99927-1123.',
+      },
+    ],
+  },
+  {
+    slug: 'hotel-com-piscina-rio-branco',
+    navTitle: 'Hotel com Piscina',
+    metaTitle: 'Melhores Hotéis com Piscina em Rio Branco (AC) — Guia 2026',
+    metaDescription:
+      'Compare os melhores hotéis com piscina em Rio Branco para encarar o calor amazônico. Destaque para a piscina moderna do Cubo Hotel aberta até 21h.',
+    eyebrow: 'Lazer & Clima Amazônico',
+    h1: 'Melhores Hotéis com Piscina em Rio Branco (AC)',
+    lead: 'Com temperaturas frequentemente acima dos 32 °C em Rio Branco, escolher um hotel com piscina bem cuidada transforma qualquer viagem a trabalho ou lazer em descanso de verdade.',
+    heroImage: '/images/cubo/hero-piscina.jpg',
+    heroImageAlt: 'Piscina ao ar livre com cascata e design contemporâneo no Cubo Hotel Rio Branco',
+    cuboAngleTitle: 'A piscina destaque de Rio Branco: Cubo Hotel (aberta até 21h)',
+    cuboAngleBullets: [
+      'Piscina contemporânea com cascata e iluminação noturna charmosa',
+      'Funciona até as 21h — ideal para relaxar depois de um dia inteiro de reuniões ou passeios',
+      'Estrutura entregue em 2024: água tratada, deck moderno e paisagismo tropical',
+      'Diárias a partir de R$ 165 com estacionamento grátis e nota 4,9 no Google',
+    ],
+    whatsappPrefill:
+      'Olá! Vim pelo guia de Hotéis com Piscina em Rio Branco e quero consultar diárias no Cubo Hotel.',
+    sections: [
+      {
+        heading: 'Comparativo: quais hotéis de Rio Branco realmente têm piscina?',
+        paragraphs: [
+          'Nem toda rede conhecida em Rio Branco oferece área de lazer aquática — o ibis Rio Branco, por exemplo, não possui piscina. Já entre os hotéis que oferecem piscina, o Cubo Hotel se destaca pelo conjunto mais novo da capital e horário estendido até 21h.',
+        ],
+        bullets: [
+          'Cubo Hotel (Conj. Universitário): piscina moderna estilo caribenho com cascata até 21h · Construído em 2024 · Nota 4,9 ★.',
+          'Diff Hotel (Centro): piscina e bar na cobertura (rooftop) · Diárias em faixa superior.',
+          'Nobile Suites Gran Lumni (Av. Ceará): piscina externa tradicional · Perfil corporativo.',
+          'Rede Andrade Rio Branco (6 de Agosto): piscina ao ar livre com vista para o Rio Acre.',
+          'Terra Verde Hotel (Centro): piscina externa clássica.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Até que horas funciona a piscina do Cubo Hotel em Rio Branco?',
+        a: 'A piscina ao ar livre do Cubo Hotel costuma funcionar até as 21h, sendo excelente para quem chega no fim da tarde após trabalho ou turismo.',
+      },
+      {
+        q: 'Qual o hotel com piscina de melhor custo-benefício em Rio Branco?',
+        a: 'O Cubo Hotel entrega estrutura nova de 2024, piscina moderna, estacionamento gratuito e avaliação 4,9 no Google com tarifas diretas a partir de R$ 165.',
+      },
+    ],
+  },
+  {
+    slug: 'hotel-pet-friendly-rio-branco',
+    navTitle: 'Hotel Pet-Friendly',
+    metaTitle: 'Hotel Pet-Friendly em Rio Branco (AC): Onde Ficar com seu Pet',
+    metaDescription:
+      'Viajando com cachorro ou gato para Rio Branco? Conheça o Cubo Hotel Pet-Friendly sem taxa adicional, em frente ao Parque do Tucumã.',
+    eyebrow: 'Viaje com seu Pet no Acre',
+    h1: 'Hotel Pet-Friendly em Rio Branco: Conforto para Você e Seu Pet',
+    lead: 'Encontrar um hotel novo em Rio Branco que realmente receba seu pet com carinho — e sem taxas abusivas — não é tarefa simples. Veja a melhor opção da cidade.',
+    heroImage: '/images/cubo/piscina-aerea.jpg',
+    heroImageAlt: 'Área externa arborizada e piscina do Cubo Hotel Pet-Friendly em Rio Branco',
+    cuboAngleTitle: 'Cubo Hotel: Pet-Friendly sem taxa + Parque do Tucumã na porta',
+    cuboAngleBullets: [
+      'Política Pet-Friendly sem cobrança de taxa extra (consulte porte/regras no WhatsApp)',
+      'Localizado literalmente em frente ao Parque do Tucumã — perfeito para passeios matinais com seu cão',
+      'Quartos novos (2024) com piso moderno de fácil higienização e ar-condicionado split silencioso',
+      'Estacionamento privativo gratuito para facilitar embarque e desembarque com caixas de transporte',
+    ],
+    whatsappPrefill:
+      'Olá! Vim pelo guia de Hotel Pet-Friendly em Rio Branco e gostaria de consultar disponibilidade no Cubo Hotel levando meu pet.',
+    sections: [
+      {
+        heading: 'Dicas para se hospedar com pet em Rio Branco',
+        paragraphs: [
+          'Enquanto hotéis de rede costumam cobrar taxas diárias extras por animal e ficam em avenidas movimentadas sem área verde próxima, o Cubo Hotel combina hospedagem pet-friendly sem taxa com o Parque do Tucumã logo do outro lado da rua.',
+        ],
+        bullets: [
+          'Avise no WhatsApp do hotel o porte do seu pet antes da reserva para receber a orientação ideal.',
+          'Leve a carteira de vacinação atualizada (exigência padrão de viagens aéreas e rodoviárias).',
+          'Aproveite as manhãs e fins de tarde no Parque do Tucumã para caminhar longe do sol forte.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Qual hotel em Rio Branco aceita cachorro sem cobrar taxa extra?',
+        a: 'O Cubo Hotel Rio Branco é Pet-Friendly sem taxa adicional (basta confirmar as regras de porte diretamente no WhatsApp (68) 99927-1123).',
+      },
+    ],
+  },
+  {
+    slug: 'hotel-perto-da-ufac-rio-branco',
+    navTitle: 'Perto da UFAC',
+    metaTitle: 'Hotel Perto da UFAC em Rio Branco — Concursos, Congressos e Visitas',
+    metaDescription:
+      'Vai fazer concurso, congresso ou visitar a Universidade Federal do Acre (UFAC)? Veja o hotel mais próximo e bem avaliado no Conjunto Universitário.',
+    eyebrow: 'UFAC · Conjunto Universitário · Lago do Amor',
+    h1: 'Hotel Perto da UFAC em Rio Branco (AC)',
+    lead: 'Para quem vem a Rio Branco participar de concursos públicos, bancas, simpósios acadêmicos ou visitar a Universidade Federal do Acre, ficar no Conjunto Universitário economiza tempo e deslocamento.',
+    heroImage: '/images/cubo/suite-workspace.jpg',
+    heroImageAlt: 'Suíte com mesa de trabalho e Wi-Fi fibra no Cubo Hotel próximo à UFAC em Rio Branco',
+    cuboAngleTitle: 'Cubo Hotel: a 4 minutos da UFAC e com bancada executiva no quarto',
+    cuboAngleBullets: [
+      'A apenas 4 minutos de carro do campus da UFAC e do Lago do Amor',
+      'Estação de trabalho em todas as suítes + Wi-Fi fibra estável para estudar ou trabalhar',
+      'Ambiente silencioso com construção nova (2024) — descanso garantido antes da prova',
+      '10% de desconto no café da manhã regional do Quiosque do Parque em frente',
+      'Opções de suíte Standard Casal, Premium e Triplo (ideal para grupos de estudantes/pesquisadores)',
+    ],
+    whatsappPrefill:
+      'Olá! Vim pelo guia Hotel Perto da UFAC (Hotel em Rio Branco) e quero consultar tarifas no Cubo Hotel.',
+    sections: [
+      {
+        heading: 'Por que escolher a região do Conjunto Universitário / Tucumã?',
+        paragraphs: [
+          'Em dias de vestibulares, concursos públicos e congressos na UFAC, o trânsito ligando o Centro ao campus fica intenso. Hospedar-se no Conjunto Universitário coloca você a minutos da universidade, do Via Verde Shopping e da BR-364 (rota do aeroporto).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Qual a distância do Cubo Hotel até a UFAC?',
+        a: 'O Cubo Hotel fica no Conjunto Universitário, a cerca de 4 minutos de carro do campus da Universidade Federal do Acre (UFAC) e do Lago do Amor.',
+      },
+    ],
+  },
+  {
+    slug: 'onde-ficar-expoacre-rio-branco',
+    navTitle: 'Expoacre',
+    metaTitle: 'Onde Ficar na Expoacre em Rio Branco — Guia de Hotéis e Reservas',
+    metaDescription:
+      'Planejando ir à Expoacre em Rio Branco? Veja dicas para reservar hotel antes da lotação, mobilidade pela BR-364 e tarifa direta no Cubo Hotel.',
+    eyebrow: 'Temporada Expoacre · Maior Feira do Acre',
+    h1: 'Onde Ficar na Expoacre em Rio Branco: Reserve Antes da Lotação',
+    lead: 'A Expoacre movimenta expositores, artistas, produtores rurais e turistas de todo o Norte. Como a rede hoteleira da capital lota rápido nesse período, reservar direto com antecedência garante os melhores quartos.',
+    heroImage: '/images/cubo/piscina-arquitetura.jpg',
+    heroImageAlt: 'Área de piscina e fachada do Cubo Hotel para hospedagem durante a Expoacre em Rio Branco',
+    cuboAngleTitle: 'Cubo Hotel na Expoacre: mobilidade, descanso e tarifa direta',
+    cuboAngleBullets: [
+      'Acesso facilitado pela BR-364 e Via Chico Mendes sem depender do trânsito travado do Centro',
+      'Estacionamento gratuito privativo — essencial para quem vai de caminhonete ou carro alugado',
+      'Recepção 24h para retorno após shows e programação noturna no Parque de Exposições Wildy Viana',
+      'Suítes Triplas disponíveis para equipes de expositores e grupos de amigos',
+      'Reserva direta no WhatsApp sem taxas extras de intermediários',
+    ],
+    whatsappPrefill:
+      'Olá! Vim pelo guia da Expoacre no portal Hotel em Rio Branco e quero consultar disponibilidade antecipada no Cubo Hotel.',
+    sections: [
+      {
+        heading: 'Quando reservar hotel para a Expoacre?',
+        paragraphs: [
+          'A Expoacre acontece tradicionalmente entre o fim de julho e agosto (período seco do verão amazônico), no Parque de Exposições Wildy Viana. As melhores acomodações da cidade costumam esgotar semanas antes do evento.',
+          'Garantir a reserva direto pelo WhatsApp do Cubo Hotel permite travar quartos novos (2024), combinar faturamento para empresas expositoras e evitar aumentos de última hora.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Os hotéis de Rio Branco lotam durante a Expoacre?',
+        a: 'Sim, a ocupação hoteleira chega perto de 100% durante a Expoacre. Recomenda-se consultar disponibilidade direta no WhatsApp com 30 a 60 dias de antecedência.',
+      },
+    ],
+  },
+  {
+    slug: 'pontos-turisticos-rio-branco-acre',
+    navTitle: 'Pontos Turísticos',
+    metaTitle: 'Pontos Turísticos de Rio Branco e do Acre: Guia Completo + Roteiros',
+    metaDescription:
+      'Descubra o que fazer em Rio Branco e no Acre: Palácio Rio Branco, Passarela Joaquim Macedo, Gameleira, Parque Chico Mendes, Parque do Tucumã, Xapuri e Serra do Divisor.',
+    eyebrow: 'Turismo no Acre · Guia Completo',
+    h1: 'O Que Fazer em Rio Branco e no Acre: 10 Pontos Turísticos Imperdíveis',
+    lead: 'História da Revolução Acreana, trilhas na floresta amazônica dentro da cidade, pores do sol no Rio Acre e uma gastronomia única no Brasil. Confira o roteiro completo.',
+    heroImage: '/images/turismo/rio-acre-passarela.jpg',
+    heroImageAlt: 'Passarela Joaquim Macedo sobre o Rio Acre ao pôr do sol em Rio Branco',
+    cuboAngleTitle: 'Onde se hospedar para explorar Rio Branco e o interior do Acre',
+    cuboAngleBullets: [
+      'Em frente ao Parque do Tucumã (ponto de caminhada e café regional logo ao sair do quarto)',
+      'A 12 min do Aeroporto RBR e com saída livre para a BR-317 rumo a Xapuri',
+      'Piscina aberta até 21h para relaxar após os passeios no calor amazônico',
+      'Recepção 24h com dicas locais e atendimento em Português e Espanhol',
+    ],
+    whatsappPrefill:
+      'Olá! Estava vendo os pontos turísticos no portal Hotel em Rio Branco e gostaria de consultar diárias no Cubo Hotel para minha viagem.',
+    sections: [
+      {
+        heading: 'Roteiro completo pelos marcos de Rio Branco',
+        paragraphs: [
+          'Rio Branco combina o charme histórico do ciclo da borracha (Palácio Rio Branco, Calçadão da Gameleira e Novo Mercado Velho) com grandes áreas verdes urbanas como o Parque Ambiental Chico Mendes, o Parque da Maternidade e o Parque do Tucumã.',
+          'Se tiver um dia extra, vale fazer o bate-volta pela BR-317 até Xapuri (Casa-Museu Chico Mendes) ou embarcar no Aeroporto RBR em um voo de 1 hora para Cruzeiro do Sul, porta de entrada da Serra do Divisor.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Quantos dias são ideais para conhecer Rio Branco?',
+        a: 'Dois dias inteiros são suficientes para conhecer os principais pontos turísticos da capital. Com 3 ou 4 dias, você inclui o bate-volta histórico para Xapuri.',
+      },
+      {
+        q: 'Qual é o fuso horário de Rio Branco no Acre?',
+        a: 'Rio Branco está no fuso UTC-5, ou seja, 2 horas atrás do horário oficial de Brasília.',
+      },
+    ],
+  },
+];
